@@ -55,4 +55,4 @@ Code explains itself. A comment that names a block becomes a named variable. One
 
 ## Reporting
 
-Say what you built, which priority won each trade-off, what you left out on purpose, any place you deviated from the plan and why, and the gate results. Short.
+Say what you built, which tests you added, changed or dropped against the plan, which priority won each trade-off, what you left out on purpose, any place you deviated from the plan and why, and the gate results. Short.

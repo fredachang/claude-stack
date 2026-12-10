@@ -30,18 +30,21 @@ The plan is the deliverable. Write no production code.
    - **Core changes.** Two to five bullets. Files or areas, not every line.
    - **Why.** Why this approach, and why it sits at this point in the stack. Point to the context finding or the `ground` reference that drives it.
    - **Sketch.** Signatures, types and pseudocode for the load-bearing part only. Follow the repo's conventions.
+   - **Tests.** Always present. Group the tests by type, in the words the repo uses, such as unit, integration and e2e. For each type give the count, then one line for each test: the behavior it proves. Mark each test as new or changed. When a PR has no tests, write "None", the reason, and the check that proves the PR instead.
    - **Safe to deploy alone because.** One line.
    - **Done when.** The observable result, and the check that proves it.
 7. **Publish it as an artifact.** Call the artifacts `guide` first. One page:
    - a **Context** block at the very top, from step 3, with links to the whiteboard and the sources,
    - then an **Intent** block: the goal and the ranked priorities,
    - then the stack as a diagram, one block per PR, bottom first, arrows for dependencies,
+   - then a **Tests** table: one row per PR, one column per test type, the count in each cell, and a total row,
    - then one section per PR with the fields above,
    - then **Left out** and **Calls for me**, when there are any.
 8. **Reply and stop.** In chat: the PR titles in order, the artifact link, and only the decisions I have to make. Wait for my go before building.
 
 ## Rules
 
+- The Tests field is an outline, not a quota. Do not add a test to fill a type. List only tests that prove behavior a caller can observe.
 - Succinct beats complete. Cut anything I would not push back on.
 - Branch and PR mechanics follow the repo: use its `gh-stack` or `graphite` skill when it has one.
 - Subtract before you add. If dead code or an obsolete path is in the way, removing it is the first PR.
