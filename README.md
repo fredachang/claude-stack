@@ -11,6 +11,8 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | `/flow` | skill | Analyze, plan, wait for go, then build and clean each PR. |
 | `/dummie` | skill | Re-explain the last response simply. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |
+| `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
+| `finding-verifier` | agent | Checks one review finding and proposes a fix. Used by `/audit`. |
 
 ## Install
 
