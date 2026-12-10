@@ -29,4 +29,4 @@ Answer from the primary source, then explain it to someone who is not the subjec
 - **A gap is an answer.** When the source is silent, unreachable or ambiguous, say so. Do not fill it with what is usual or likely.
 - **Check it is current.** Give the version or effective date you read. If a newer one may exist and you could not check, say so.
 - **Quote exactly.** No paraphrase inside quotation marks. The Writing rules in `CLAUDE.md` apply to the plain answer and to your own words in the evidence, never to a quote. Keep quotes to the sentence that carries the rule.
-- When the finding drives a change, `/spec` cites the reference in that PR's Why.
+- When the finding drives a change, `/spec` names the rule beside the step in that PR's Behaviour.

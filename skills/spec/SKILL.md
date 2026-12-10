@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Plan a change as a stack of small PRs, each deployable on its own, with core changes, rationale and pseudocode, published as an artifact. Use for /spec or "plan this as a stack".
+description: Plan a change as a stack of small PRs, each deployable on its own, with core changes, behaviour and pseudocode, published as an artifact. Use for /spec or "plan this as a stack".
 argument-hint: <what to build or change>
 model: fable
 ---
@@ -25,23 +25,19 @@ The plan is the deliverable. Write no production code.
    - A rename, schema change or refactor gets its own PR ahead of the behavior it enables.
    - Additive before destructive: add the new path, switch callers, then remove the old one.
    - Prefer several narrow PRs to one wide one. One or two files with an obvious approach is a one-PR plan. Say so.
-6. **Write each PR.** Keep it short enough to read in a minute.
-   - **Title.** A verb phrase.
-   - **Intent.** The part of my goal this PR delivers, the priority that governs it, and what it deliberately does not care about. Two lines at most.
-   - **Core changes.** Two to five bullets. Files or areas, not every line.
-   - **Why.** Why this approach, and why it sits at this point in the stack. Point to the context finding or the `ground` reference that drives it.
-   - **Behaviour.** What the system does after this PR, as a numbered decision rule in plain words, then a table of worked examples: input and result. Cover the common case, each branch and each edge, such as empty, missing and mixed. No code. Say what is not special-cased when a reader might assume it is. When a step exists because of a rule in Context, name the rule beside it. For a PR that changes no behaviour, write "Unchanged".
-   - **Rests on a guess.** Only when a step of Behaviour depends on an inferred or not-found finding: which step, what the guess is, and what a user would see if it is wrong.
-   - **Sketch.** Always present for a PR that changes behaviour. Show the code a reviewer reads first: the new or changed types and constants, the signature and a pseudocode body for each load-bearing function, and the call site that changes. Put the file name in a comment above each part. Follow the repo's conventions. Ten to thirty lines. For a PR that changes no behaviour, show the signatures that move or change.
-   - **Safe to deploy alone because.** One line.
-   - **Done when.** The observable result, and the check that proves it.
-   - **Tests.** Always present, and the last field of the PR. One row for each test: its type in the words the repo uses, such as unit, integration and e2e, the behavior it proves, and new or changed. When a PR has no tests, write "None", the reason, and the check that proves the PR instead.
+6. **Write each PR.** Each PR has a title, a verb phrase, and these six fields. Use these names, in this order, in every PR of every plan. Do not add, rename, remove or reorder a field. When a field has no content, write "None" and the reason in one line. Keep the PR short enough to read in a minute.
+   1. **Intent.** The part of my goal this PR delivers, the priority that governs it, and what makes it wrong. Two lines at most.
+   2. **Core changes.** One bullet for each file the PR changes, test files excluded: the path, `(new)` or `(deleted)` when it applies, and the change in one line. List each file. Do not write an area in place of a file.
+   3. **Behaviour.** What the system does after this PR, as a numbered decision rule in plain words, then a table of worked examples: input and result. Cover the common case, each branch and each edge, such as empty, missing and mixed. No code. Say what is not special-cased when a reader might assume it is. When a step exists because of a rule in Context, name the rule beside it. For a PR that changes no behaviour, write "Unchanged".
+   4. **Assumptions.** Each step of Behaviour that depends on an inferred or not-found finding: which step, the assumption, and what a user sees if it is wrong.
+   5. **Sketch.** Always present for a PR that changes behaviour. Show the code a reviewer reads first: the new or changed types and constants, the signature and a pseudocode body for each load-bearing function, and the call site that changes. Put the file name in a comment above each part. Follow the repo's conventions. Ten to thirty lines. For a PR that changes no behaviour, show the signatures that move or change.
+   6. **Tests.** One group for each test file, with the file path as the label and `(new)` when the PR creates the file. In each group, one row for each test: the behaviour it proves, and new or changed. Put a check that runs after deploy in a last group named "After deploy". Write no text after the last group. When a PR has no tests, write "None" and the reason.
 7. **Publish it as an artifact.** Call the artifacts `guide` first. Copy `template.html` from this skill's folder and fill it. One page:
    - a **Contents** list under the title: one link for each section, with one nested link for each PR,
    - then a **Context** block, from step 3, with links to the sources, and to the whiteboard when there is one,
    - then an **Intent** block: the goal and the ranked priorities,
    - then the stack as a diagram, one block per PR, bottom first, arrows for dependencies,
-   - then one section per PR with the fields above,
+   - then one section per PR with the six fields of step 6,
    - then **Out of scope** and **Decisions**, when there are any.
 8. **Reply and stop.** In chat: the PR titles in order, the artifact link, and only the decisions I have to make. Wait for my go before building.
 
@@ -53,6 +49,9 @@ The plan is the deliverable. Write no production code.
 - Do not add a test to fill a type. If a PR needs more than three or four tests, say why in one line.
 - Never show a test count without the list of tests it counts. Tests belong to their PR: do not write a tests summary or a totals table for the stack.
 - A rule in Context that no PR's Behaviour mentions is either out of scope or a gap. Say which under **Out of scope**.
+- Before publishing, compare each PR with the six field names in step 6. Correct each difference.
+- Each PR section reads alone. A rule name such as "Rule A" appears only as a badge after a sentence, never as the subject of a sentence.
+- A PR that cannot deploy alone is not a correct split. Split it again. If no split is possible, put it in **Decisions** as `blocks build`.
 - Before publishing, write the three questions a reviewer is most likely to ask about each PR. If the plan does not already answer one, fix the plan. Do not publish the list.
 - The template sets the format. Do not change its CSS, add a class or add an inline style. Use only the elements it shows. A label is a heading, never bold text at the start of a paragraph.
 - The section for what the plan does not do is always named **Out of scope**. Do not use another name for it.

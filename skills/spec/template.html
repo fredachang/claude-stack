@@ -115,7 +115,8 @@ tbody tr:last-child td { border-bottom: none; }
   - A field is an h4 and one div.field-body. Put all the content of the field in the body.
   - ul for a set. ol for a sequence. A rank is a table.
   - Every table goes in a .table-wrap. Numbers use class="num".
-  - Remove a section or a field that the plan does not need. Remove these comments.
+  - Remove a section that the plan does not need. Never remove, rename or reorder a PR field: write "None" and the reason.
+  - Remove these comments.
 -->
 <main>
   <header>
@@ -203,7 +204,7 @@ tbody tr:last-child td { border-bottom: none; }
   <section id="pull-requests">
     <h2>Pull requests</h2>
 
-    <!-- One article for each PR, bottom of the stack first, with id pr-1, pr-2 and so on. Keep the fields in this order. -->
+    <!-- One article for each PR, bottom of the stack first, with id pr-1, pr-2 and so on. Each PR has these six fields, with these names, in this order. -->
     <article class="pr" id="pr-1">
       <header>
         <span class="badge solid">PR 1</span>
@@ -220,16 +221,10 @@ tbody tr:last-child td { border-bottom: none; }
       <div class="field">
         <h4>Core changes</h4>
         <div class="field-body">
+        <!-- One item for each file the PR changes, test files excluded. Add (new) or (deleted) after the path when it applies. -->
         <ul>
-          <li><code>{{file}}</code>: {{change}}</li>
+          <li><code>{{file path}}</code>: {{change, in one line}}</li>
         </ul>
-        </div>
-      </div>
-
-      <div class="field">
-        <h4>Why</h4>
-        <div class="field-body">
-        <p>{{Why this approach, and why at this point in the stack.}}</p>
         </div>
       </div>
 
@@ -256,10 +251,10 @@ tbody tr:last-child td { border-bottom: none; }
       </div>
 
       <div class="field">
-        <h4>Rests on a guess</h4>
+        <h4>Assumptions</h4>
         <div class="field-body">
         <ul>
-          <li>{{Step, the guess, and what a user sees if it is wrong.}}</li>
+          <li>{{Step, the assumption, and what a user sees if it is wrong.}}</li>
         </ul>
         </div>
       </div>
@@ -279,32 +274,20 @@ tbody tr:last-child td { border-bottom: none; }
       </div>
 
       <div class="field">
-        <h4>Safe to deploy alone because</h4>
-        <div class="field-body">
-        <p>{{One line.}}</p>
-        </div>
-      </div>
-
-      <div class="field">
-        <h4>Done when</h4>
-        <div class="field-body">
-        <p>{{The observable result, and the check that proves it.}}</p>
-        </div>
-      </div>
-
-      <div class="field">
         <h4>Tests</h4>
         <div class="field-body">
-        <!-- One row for each test. Status badge: new (.ok) or changed (plain). When there are no tests, replace the table with one p. -->
+        <!-- One group for each test file: a p with the path, then a table. Add the new badge to the p when the PR creates the file.
+             Status badge: new (.ok) or changed (plain). A check after deploy is a last group with the label "After deploy".
+             No text after the last group. When there are no tests, replace the groups with one p: "None" and the reason. -->
+        <p><code>{{test file path}}</code> <span class="badge ok">new</span></p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Type</th><th>Proves</th><th>Status</th></tr></thead>
+            <thead><tr><th>Proves</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td>Unit</td><td>{{The behavior the test proves.}}</td><td><span class="badge ok">new</span></td></tr>
+              <tr><td>{{The behaviour the test proves.}}</td><td><span class="badge ok">new</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p>{{The test file, and why a type has no tests.}}</p>
         </div>
       </div>
     </article>
