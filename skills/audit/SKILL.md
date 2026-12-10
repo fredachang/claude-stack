@@ -15,7 +15,7 @@ Review, verify, then report. Edit nothing. This skill stands alone: do not load 
 2. **Sort.** List every finding with its file, line and claim.
    - **To verify:** anything the review marks important, and anything that claims a correctness bug, a security or data-loss risk, a missing auth check, or a behavior or API change. Unsure counts as important.
    - **Minor:** naming, dead code, simplifications, convention nits. These skip verification.
-3. **Verify in parallel.** Spawn one fresh `finding-verifier` agent per finding to verify, all in one message. Give each only: the claim in one or two sentences, the file and line, and the base and head to diff. Do not pass the review's reasoning, its confidence, or the other findings. Cap it at eight agents, most serious first, and name any finding left unverified.
+3. **Verify in parallel.** Spawn one fresh `audit-verifier` agent per finding to verify, all in one message. Give each only: the claim in one or two sentences, the file and line, and the base and head to diff. Do not pass the review's reasoning, its confidence, or the other findings. Cap it at eight agents, most serious first, and name any finding left unverified.
 4. **Rank.** Set priority from the verifier's evidence, not from the review's label.
    - **High.** Confirmed, and it breaks correctness, security or data for real users, or it blocks merge.
    - **Medium.** Confirmed but narrow: an edge case, a degraded path, a maintainability problem that will cause bugs.
