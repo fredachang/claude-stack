@@ -10,8 +10,8 @@ argument-hint: <what to build or change>
 Chain the steps. Each one is also usable on its own.
 
 1. **Restate the intent.** Follow the `intent` skill before you read any code. Wait for my answer only when its least sure guess would change the approach. The steps below work from this intent.
-2. **Analyze.** Follow the `analyze` skill, steps 1 to 3 only, on the area the request touches. Do not publish a whiteboard. Write the findings in the chat for `spec` to use. Skip this step when the change is one or two files with an obvious approach, and say so.
-3. **Ground.** When the request depends on an external rule or specification, follow the `ground` skill. Otherwise skip it.
+2. **Ground.** When the request depends on an external rule or specification, follow the `ground` skill. Otherwise skip it.
+3. **Analyze.** Follow the `analyze` skill, steps 1 to 3 only, on the area the request touches. Do not publish a whiteboard. Write the findings in the chat for `spec` to use. Skip this step when the change is one or two files with an obvious approach, and say so.
 4. **Plan.** Follow the `spec` skill.
 5. **Stop for my go.** Show the plan link and the decisions that are mine. My go covers building, pushing the branches and opening the PRs. Until then, write no code.
 6. **Build each PR, bottom first.** For each PR in the plan:

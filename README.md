@@ -10,7 +10,7 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | `/spec` | skill | A stack of independently deployable PRs, each with its own intent, as an artifact. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `clean` | agent | Independent review and cleanup of the current branch. |
-| `/flow` | skill | Restate the intent, analyze, ground, plan, wait for go, then build and clean each PR. Each PR description opens with its intent. |
+| `/flow` | skill | Restate the intent, ground, analyze, plan, wait for go, then build and clean each PR. Each PR description opens with its intent. |
 | `/dummie` | skill | Re-explain the last response simply. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
@@ -27,17 +27,16 @@ flowchart TD
 
   subgraph pipeline["/flow runs these in order"]
     intent["/intent"]
-    analyze["/analyze"]
     ground["/ground"]
+    analyze["/analyze"]
     spec["/spec"]
     execute["/execute"]
     clean(["clean"])
     screenshots["/pr-screenshots"]
 
-    intent -->|my goal and priorities| analyze
     intent -->|my goal and priorities| ground
-    analyze -->|how the code works today| spec
-    ground -->|what the rules say, when a rule drives the change| spec
+    ground -->|what the rules say, when a rule drives the change| analyze
+    analyze -->|the rules and how the code works today| spec
     spec -->|the plan, after my go| execute
     execute -->|each built PR| clean
     clean -->|PRs that change UI| screenshots
