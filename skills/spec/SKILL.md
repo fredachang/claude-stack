@@ -29,7 +29,9 @@ The plan is the deliverable. Write no production code.
    - **Intent.** The part of my goal this PR delivers, the priority that governs it, and what it deliberately does not care about. Two lines at most.
    - **Core changes.** Two to five bullets. Files or areas, not every line.
    - **Why.** Why this approach, and why it sits at this point in the stack. Point to the context finding or the `ground` reference that drives it.
-   - **Sketch.** Signatures, types and pseudocode for the load-bearing part only. Follow the repo's conventions.
+   - **Behaviour.** What the system does after this PR, as a numbered decision rule in plain words, then a table of worked examples: input and result. Cover the common case, each branch and each edge, such as empty, missing and mixed. No code. Say what is not special-cased when a reader might assume it is. When a step exists because of a rule in Context, name the rule beside it. For a PR that changes no behaviour, write "Unchanged".
+   - **Rests on a guess.** Only when a step of Behaviour depends on an inferred or not-found finding: which step, what the guess is, and what a user would see if it is wrong.
+   - **Sketch.** Only when the shape is not obvious from Behaviour. Signatures, types and pseudocode for the load-bearing part. Follow the repo's conventions.
    - **Tests.** Always present. Group the tests by type, in the words the repo uses, such as unit, integration and e2e. For each type give the count, then one line for each test: the behavior it proves. Mark each test as new or changed. When a PR has no tests, write "None", the reason, and the check that proves the PR instead.
    - **Safe to deploy alone because.** One line.
    - **Done when.** The observable result, and the check that proves it.
@@ -45,6 +47,8 @@ The plan is the deliverable. Write no production code.
 ## Rules
 
 - The Tests field is an outline, not a quota. Do not add a test to fill a type. List only tests that prove behavior a caller can observe.
+- A rule in Context that no PR's Behaviour mentions is either out of scope or a gap. Say which under **Left out**.
+- Before publishing, write the three questions a reviewer is most likely to ask about each PR. If the plan does not already answer one, fix the plan. Do not publish the list.
 - Succinct beats complete. Cut anything I would not push back on.
 - Branch and PR mechanics follow the repo: use its `gh-stack` or `graphite` skill when it has one.
 - Subtract before you add. If dead code or an obsolete path is in the way, removing it is the first PR.
