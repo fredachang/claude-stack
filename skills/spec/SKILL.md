@@ -37,7 +37,7 @@ The plan is the deliverable. Write no production code.
    - **Safe to deploy alone because.** One line.
    - **Done when.** The observable result, and the check that proves it.
 7. **Publish it as an artifact.** Call the artifacts `guide` first. One page:
-   - a **Context** block at the very top, from step 3, with links to the whiteboard and the sources,
+   - a **Context** block at the very top, from step 3, with links to the sources, and to the whiteboard when there is one,
    - then an **Intent** block: the goal and the ranked priorities,
    - then the stack as a diagram, one block per PR, bottom first, arrows for dependencies,
    - then a **Tests** table: one row per PR, one column per test type, the count in each cell, and a total row,
