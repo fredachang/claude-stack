@@ -10,7 +10,7 @@ The plan is the deliverable. Write no production code.
 
 ## Steps
 
-1. **Restate the intent.** Follow the `intent` skill. Carry on to the next step unless its least-sure guess would change the approach.
+1. **Start from the intent.** Use the intent already restated in this chat, with my corrections. When there is none, follow the `intent` skill now. Carry on to the next step unless its least sure guess would change the approach.
 2. **Understand the change.** Use the analysis already in this chat when there is one. Otherwise read the code the change touches, and the neighbours whose patterns it should follow. When the change implements an external rule or specification, use the `ground` findings in this chat, or follow the `ground` skill first.
 3. **Write the context.** The findings from `analyze` and `ground` that a reader needs to see why the change is needed and why the priorities fall the way they do. Three to six bullets:
    - **Today.** How the code behaves now, and the friction or gap that makes the change necessary, with `file:line`.

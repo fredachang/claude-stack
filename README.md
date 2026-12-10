@@ -10,7 +10,7 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | `/spec` | skill | A stack of independently deployable PRs, each with its own intent, as an artifact. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `clean` | agent | Independent review and cleanup of the current branch. |
-| `/flow` | skill | Analyze, ground, plan, wait for go, then build and clean each PR. Each PR description opens with its intent. |
+| `/flow` | skill | Restate the intent, analyze, ground, plan, wait for go, then build and clean each PR. Each PR description opens with its intent. |
 | `/dummie` | skill | Re-explain the last response simply. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
@@ -18,15 +18,15 @@ My skills, agent and instructions for Claude Code, used in every repo.
 
 ## How they fit together
 
-Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/dummie` stands alone.
+Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/dummie` stands alone. Outside `/flow`, `/spec` and `/execute` restate the intent themselves.
 
 ```mermaid
 flowchart TD
   instructions["CLAUDE.md"]
   dummie["/dummie"]
-  intent["/intent"]
 
   subgraph pipeline["/flow runs these in order"]
+    intent["/intent"]
     analyze["/analyze"]
     ground["/ground"]
     spec["/spec"]
@@ -34,6 +34,8 @@ flowchart TD
     clean(["clean"])
     screenshots["/pr-screenshots"]
 
+    intent -->|my goal and priorities| analyze
+    intent -->|my goal and priorities| ground
     analyze -->|how the code works today| spec
     ground -->|what the rules say, when a rule drives the change| spec
     spec -->|the plan, after my go| execute
@@ -49,8 +51,6 @@ flowchart TD
   end
 
   instructions -.->|before any code| execute
-  spec -.->|restate first, intent per PR| intent
-  execute -.->|restate first| intent
   instructions -.->|PR changes UI| screenshots
   clean -.->|reads the same preferences| execute
 ```
