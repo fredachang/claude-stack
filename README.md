@@ -18,7 +18,7 @@ My skills, agent and instructions for Claude Code, used in every repo.
 
 ## How they fit together
 
-Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/dummie` stands alone. Outside `/flow`, `/spec` and `/execute` restate the intent themselves.
+Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/dummie` stands alone. The second line of a box is the model of that step. Outside `/flow`, `/spec` and `/execute` restate the intent themselves.
 
 ```mermaid
 flowchart TD
@@ -26,13 +26,13 @@ flowchart TD
   dummie["/dummie"]
 
   subgraph pipeline["/flow runs these in order"]
-    intent["/intent"]
-    ground["/ground"]
-    analyze["/analyze"]
-    spec["/spec"]
-    execute["/execute"]
-    clean(["clean"])
-    screenshots["/pr-screenshots"]
+    intent["/intent<br/>Fable"]
+    ground["/ground<br/>session model"]
+    analyze["/analyze<br/>Fable"]
+    spec["/spec<br/>Fable"]
+    execute["/execute<br/>session model"]
+    clean(["clean<br/>session model"])
+    screenshots["/pr-screenshots<br/>session model"]
 
     intent -->|my goal and priorities| ground
     ground -->|what the rules say, when a rule drives the change| analyze
@@ -43,8 +43,8 @@ flowchart TD
   end
 
   subgraph checking["/audit runs these in order"]
-    review["code-review, built into Claude Code"]
-    verifier(["audit-verifier"])
+    review["code-review, built into Claude Code<br/>session model"]
+    verifier(["audit-verifier<br/>session model"])
 
     review -->|one per important finding| verifier
   end
@@ -53,6 +53,18 @@ flowchart TD
   instructions -.->|PR changes UI| screenshots
   clean -.->|reads the same preferences| execute
 ```
+
+## Model selection
+
+The `model` line in the frontmatter of a skill or an agent sets its model. A step without that line runs on the session model, which is the model of the chat.
+
+| Step | Model | Why |
+| --- | --- | --- |
+| `/intent`, `/analyze`, `/spec` | Fable | These steps set the direction of the change, so an error here costs the most. |
+| `/ground`, `/execute`, `/pr-screenshots`, `/flow`, `/audit`, `/dummie` | Session model | No `model` line. |
+| `clean`, `audit-verifier` | Session model | No `model` line. An agent uses the model of the chat that spawns it. |
+
+To change a model, edit the `model` line in `skills/<name>/SKILL.md` or `agents/<name>.md`.
 
 ## Install
 
