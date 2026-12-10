@@ -10,25 +10,28 @@ The plan is the deliverable. Write no production code.
 
 ## Steps
 
-1. **Understand the change.** Use the analysis already in this chat when there is one. Otherwise read the code the change touches, and the neighbours whose patterns it should follow.
-2. **Name the data shape first.** Decide the types, tables, events or state the change introduces before splitting PRs.
-3. **Split into a stack.** Order bottom first.
+1. **Restate the intent.** Follow the `intent` skill. Carry on to the next step unless its least-sure guess would change the approach.
+2. **Understand the change.** Use the analysis already in this chat when there is one. Otherwise read the code the change touches, and the neighbours whose patterns it should follow.
+3. **Name the data shape first.** Decide the types, tables, events or state the change introduces before splitting PRs.
+4. **Split into a stack.** Order bottom first.
    - Each PR is deployable alone. With only it and the PRs below it merged, production still works and nothing is half-wired for users.
    - A rename, schema change or refactor gets its own PR ahead of the behavior it enables.
    - Additive before destructive: add the new path, switch callers, then remove the old one.
    - Prefer several narrow PRs to one wide one. One or two files with an obvious approach is a one-PR plan. Say so.
-4. **Write each PR.** Keep it short enough to read in a minute.
+5. **Write each PR.** Keep it short enough to read in a minute.
    - **Title.** A verb phrase.
+   - **Intent.** The part of my goal this PR delivers, the priority that governs it, and what it deliberately does not care about. Two lines at most.
    - **Core changes.** Two to five bullets. Files or areas, not every line.
-   - **Why.** The rationale, and why it sits at this point in the stack.
+   - **Why.** Why this approach, and why it sits at this point in the stack.
    - **Sketch.** Signatures, types and pseudocode for the load-bearing part only. Follow the repo's conventions.
    - **Safe to deploy alone because.** One line.
    - **Done when.** The observable result, and the check that proves it.
-5. **Publish it as an artifact.** Call the artifacts `guide` first. One page:
-   - the stack as a diagram at the top, one block per PR, bottom first, arrows for dependencies,
+6. **Publish it as an artifact.** Call the artifacts `guide` first. One page:
+   - an **Intent** block at the very top: the goal and the ranked priorities,
+   - then the stack as a diagram, one block per PR, bottom first, arrows for dependencies,
    - then one section per PR with the fields above,
    - then **Left out** and **Calls for me**, when there are any.
-6. **Reply and stop.** In chat: the PR titles in order, the artifact link, and only the decisions I have to make. Wait for my go before building.
+7. **Reply and stop.** In chat: the PR titles in order, the artifact link, and only the decisions I have to make. Wait for my go before building.
 
 ## Rules
 

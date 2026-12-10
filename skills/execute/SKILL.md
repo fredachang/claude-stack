@@ -10,6 +10,7 @@ How I want code written. The repo's own rules (`CLAUDE.md`, `AGENTS.md`, lint) w
 
 ## Working
 
+- **Restate first.** For anything beyond a small fix, follow the `intent` skill before writing code. When building from a plan, the PR's intent in the plan is the restatement.
 - **Build only what was asked.** No drive-by refactors or extra features. Raise them separately.
 - **Data shape first.** Name the types, tables or state, then write the logic.
 - **Subtract before you add.** Remove dead code, obsolete paths and redundant guards before building on them. Build for observed use, not speculative cases.
@@ -54,4 +55,4 @@ Code explains itself. A comment that names a block becomes a named variable. One
 
 ## Reporting
 
-Say what you built, what you left out on purpose, any place you deviated from the plan and why, and the gate results. Short.
+Say what you built, which priority won each trade-off, what you left out on purpose, any place you deviated from the plan and why, and the gate results. Short.

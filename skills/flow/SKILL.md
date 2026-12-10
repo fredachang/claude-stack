@@ -18,8 +18,8 @@ Chain the steps. Each one is also usable on its own.
    3. Run the repo's typecheck, lint and tests, then commit the build.
    4. Spawn a fresh `clean` agent with the branch and base. It leaves its edits uncommitted, so `git diff` shows only what it changed. Read that diff yourself. Do not trust its summary. Drop any edit that changes behavior.
    5. Run the gates again, then commit the cleanup as its own commit. The working tree is clean before the next PR starts.
-5. **Open the PRs.** Push and open each PR against its base, ready for review, with titles and bodies per the repo's conventions. For a PR that changes UI, follow the `pr-screenshots` skill.
-6. **Hand back.** One line per PR: link, what it does, gate results. Then the problems `clean` reported for a human, anything left out, and anything that deviated from the plan.
+5. **Open the PRs.** Push and open each PR against its base, ready for review, with titles and bodies per the repo's conventions. Each body opens with `## Intent`, taken from that PR's intent in the plan and corrected if the build changed it. For a PR that changes UI, follow the `pr-screenshots` skill.
+6. **Hand back.** One line per PR: link, the intent it delivers, gate results. Then the problems `clean` reported for a human, anything left out, and anything that deviated from the plan.
 
 ## Rules
 
