@@ -68,4 +68,5 @@ The first line is only needed on a new machine. `link.sh` symlinks everything in
 
 - A preference: edit `skills/execute/SKILL.md`. The `clean` agent reads the same file.
 - What a restatement or a PR's intent must say: edit `skills/intent/SKILL.md`.
+- How replies and outputs are written: the Writing section of `CLAUDE.md`. It is a trial of Simplified Technical English.
 - A new skill: add `skills/<name>/SKILL.md` with `name` and `description` frontmatter, then `./link.sh`.
