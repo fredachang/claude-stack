@@ -2,6 +2,7 @@
 name: intent
 description: Restate what I want and how much I care about each part before planning or building, and carry that intent into every artifact, plan and PR. Use for /intent, and at the start of spec and execute on any non-trivial ask.
 argument-hint: [the ask]
+model: fable
 ---
 
 # Intent

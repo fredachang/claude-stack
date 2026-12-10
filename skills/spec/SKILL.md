@@ -2,6 +2,7 @@
 name: spec
 description: Plan a change as a stack of small PRs, each deployable on its own, with core changes, rationale and pseudocode, published as an artifact. Use for /spec or "plan this as a stack".
 argument-hint: <what to build or change>
+model: fable
 ---
 
 # Plan a stack

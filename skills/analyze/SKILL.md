@@ -2,6 +2,7 @@
 name: analyze
 description: Analyze the current state of some code and show it as a draggable whiteboard artifact. Use for /analyze, "how does X work today", or before planning a change.
 argument-hint: <area, feature or question>
+model: fable
 ---
 
 # Analyze
