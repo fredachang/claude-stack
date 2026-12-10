@@ -15,10 +15,11 @@ My skills, agent and instructions for Claude Code, used in every repo.
 ## Install
 
 ```sh
-./link.sh
+git clone https://github.com/fredachang/claude-stack.git ~/claude-stack
+~/claude-stack/link.sh
 ```
 
-Symlinks everything into `~/.claude`. Edits to existing files apply straight away. Rerun it after adding a new skill or agent.
+The first line is only needed on a new machine. `link.sh` symlinks everything into `~/.claude`. Edits to existing files apply straight away. Rerun it after adding a new skill or agent.
 
 ## Change something
 
