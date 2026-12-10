@@ -16,38 +16,36 @@ My skills, agent and instructions for Claude Code, used in every repo.
 
 ## How they fit together
 
-Square boxes are skills, rounded boxes are agents. A solid arrow means "loads or spawns". `/dummie` stands alone.
+Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/dummie` stands alone.
 
 ```mermaid
 flowchart TD
   instructions["CLAUDE.md"]
-
-  flow["/flow"]
-  analyze["/analyze"]
-  spec["/spec"]
-  execute["/execute"]
-  screenshots["/pr-screenshots"]
-  audit["/audit"]
   dummie["/dummie"]
 
-  clean(["clean"])
-  verifier(["audit-verifier"])
+  subgraph pipeline["/flow runs these in order"]
+    analyze["/analyze"]
+    spec["/spec"]
+    execute["/execute"]
+    clean(["clean"])
+    screenshots["/pr-screenshots"]
 
-  review["code-review, built into Claude Code"]
+    analyze -->|how the code works today| spec
+    spec -->|the plan, after my go| execute
+    execute -->|each built PR| clean
+    clean -->|PRs that change UI| screenshots
+  end
 
-  instructions -->|before any code| execute
-  instructions -->|PR changes UI| screenshots
+  subgraph checking["/audit runs these in order"]
+    review["code-review, built into Claude Code"]
+    verifier(["audit-verifier"])
 
-  flow -->|first| analyze
-  flow -->|then plan| spec
-  flow -->|build each PR| execute
-  flow -->|after each build| clean
-  flow -->|PR changes UI| screenshots
-  analyze -.->|analysis feeds the plan| spec
-  clean -->|preloads| execute
+    review -->|one per important finding| verifier
+  end
 
-  audit -->|runs| review
-  audit -->|one per finding| verifier
+  instructions -.->|before any code| execute
+  instructions -.->|PR changes UI| screenshots
+  clean -.->|reads the same preferences| execute
 ```
 
 ## Install
