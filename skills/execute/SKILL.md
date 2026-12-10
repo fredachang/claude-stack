@@ -38,6 +38,7 @@ How I want code written. The repo's own rules (`CLAUDE.md`, `AGENTS.md`, lint) w
 
 - **Use the library's component.** Check the repo's own UI package first, then the installed component library. Build from scratch only when neither has it, and say so in the report. Do not add a new library without asking.
 - **A variant wraps, never forks.** When the library component needs a specific look or behaviour, style it at the call site through its props. Make a custom component on the second use, and build it on top of the library component so it keeps the library's accessibility and theming.
+- **Use the repo's icon library.** Take icons from the one the repo already uses. No second icon library and no hand-drawn SVGs.
 
 ## Naming
 
