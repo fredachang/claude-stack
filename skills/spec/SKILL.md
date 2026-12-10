@@ -32,24 +32,31 @@ The plan is the deliverable. Write no production code.
    - **Why.** Why this approach, and why it sits at this point in the stack. Point to the context finding or the `ground` reference that drives it.
    - **Behaviour.** What the system does after this PR, as a numbered decision rule in plain words, then a table of worked examples: input and result. Cover the common case, each branch and each edge, such as empty, missing and mixed. No code. Say what is not special-cased when a reader might assume it is. When a step exists because of a rule in Context, name the rule beside it. For a PR that changes no behaviour, write "Unchanged".
    - **Rests on a guess.** Only when a step of Behaviour depends on an inferred or not-found finding: which step, what the guess is, and what a user would see if it is wrong.
-   - **Sketch.** Only when the shape is not obvious from Behaviour. Signatures, types and pseudocode for the load-bearing part. Follow the repo's conventions.
-   - **Tests.** Always present. Group the tests by type, in the words the repo uses, such as unit, integration and e2e. For each type give the count, then one line for each test: the behavior it proves. Mark each test as new or changed. When a PR has no tests, write "None", the reason, and the check that proves the PR instead.
+   - **Sketch.** Always present for a PR that changes behaviour. Show the code a reviewer reads first: the new or changed types and constants, the signature and a pseudocode body for each load-bearing function, and the call site that changes. Put the file name in a comment above each part. Follow the repo's conventions. Ten to thirty lines. For a PR that changes no behaviour, show the signatures that move or change.
    - **Safe to deploy alone because.** One line.
    - **Done when.** The observable result, and the check that proves it.
-7. **Publish it as an artifact.** Call the artifacts `guide` first. One page:
-   - a **Context** block at the very top, from step 3, with links to the sources, and to the whiteboard when there is one,
+   - **Tests.** Always present, and the last field of the PR. One row for each test: its type in the words the repo uses, such as unit, integration and e2e, the behavior it proves, and new or changed. When a PR has no tests, write "None", the reason, and the check that proves the PR instead.
+7. **Publish it as an artifact.** Call the artifacts `guide` first. Copy `template.html` from this skill's folder and fill it. One page:
+   - a **Contents** list under the title: one link for each section, with one nested link for each PR,
+   - then a **Context** block, from step 3, with links to the sources, and to the whiteboard when there is one,
    - then an **Intent** block: the goal and the ranked priorities,
    - then the stack as a diagram, one block per PR, bottom first, arrows for dependencies,
-   - then a **Tests** table: one row per PR, one column per test type, the count in each cell, and a total row,
    - then one section per PR with the fields above,
-   - then **Left out** and **Calls for me**, when there are any.
+   - then **Out of scope** and **Decisions**, when there are any.
 8. **Reply and stop.** In chat: the PR titles in order, the artifact link, and only the decisions I have to make. Wait for my go before building.
 
 ## Rules
 
-- The Tests field is an outline, not a quota. Do not add a test to fill a type. List only tests that prove behavior a caller can observe.
-- A rule in Context that no PR's Behaviour mentions is either out of scope or a gap. Say which under **Left out**.
+- Test through the highest function a caller uses, such as the built request, not each helper below it. Test a helper directly only when the caller cannot reach one of its branches.
+- One test for each different result, not for each example. Examples with the same result are rows of one table-driven test. The Behaviour table already lists the examples, so do not repeat them as tests.
+- Do not test what the type checker, lint or the schema already enforces.
+- Do not add a test to fill a type. If a PR needs more than three or four tests, say why in one line.
+- Never show a test count without the list of tests it counts. Tests belong to their PR: do not write a tests summary or a totals table for the stack.
+- A rule in Context that no PR's Behaviour mentions is either out of scope or a gap. Say which under **Out of scope**.
 - Before publishing, write the three questions a reviewer is most likely to ask about each PR. If the plan does not already answer one, fix the plan. Do not publish the list.
+- The template sets the format. Do not change its CSS, add a class or add an inline style. Use only the elements it shows. A label is a heading, never bold text at the start of a paragraph.
+- The section for what the plan does not do is always named **Out of scope**. Do not use another name for it.
+- **Decisions** holds the choices only I can make. Write each one as a question, then the recommended option, then the other option and its cost. Number them, with the one that blocks the most first. Label each one: `blocks build` when the stack or the approach depends on it, `before merge` when the build can start without it, `after deploy` when it can wait.
 - Succinct beats complete. Cut anything I would not push back on.
 - Branch and PR mechanics follow the repo: use its `gh-stack` or `graphite` skill when it has one.
 - Subtract before you add. If dead code or an obsolete path is in the way, removing it is the first PR.
