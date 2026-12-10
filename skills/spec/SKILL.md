@@ -11,7 +11,7 @@ The plan is the deliverable. Write no production code.
 ## Steps
 
 1. **Restate the intent.** Follow the `intent` skill. Carry on to the next step unless its least-sure guess would change the approach.
-2. **Understand the change.** Use the analysis already in this chat when there is one. Otherwise read the code the change touches, and the neighbours whose patterns it should follow.
+2. **Understand the change.** Use the analysis already in this chat when there is one. Otherwise read the code the change touches, and the neighbours whose patterns it should follow. When the change implements an external rule or specification, use the `ground` findings in this chat, or follow the `ground` skill first.
 3. **Name the data shape first.** Decide the types, tables, events or state the change introduces before splitting PRs.
 4. **Split into a stack.** Order bottom first.
    - Each PR is deployable alone. With only it and the PRs below it merged, production still works and nothing is half-wired for users.
@@ -22,7 +22,7 @@ The plan is the deliverable. Write no production code.
    - **Title.** A verb phrase.
    - **Intent.** The part of my goal this PR delivers, the priority that governs it, and what it deliberately does not care about. Two lines at most.
    - **Core changes.** Two to five bullets. Files or areas, not every line.
-   - **Why.** Why this approach, and why it sits at this point in the stack.
+   - **Why.** Why this approach, and why it sits at this point in the stack. When an external rule drives the PR, cite the reference `ground` found.
    - **Sketch.** Signatures, types and pseudocode for the load-bearing part only. Follow the repo's conventions.
    - **Safe to deploy alone because.** One line.
    - **Done when.** The observable result, and the check that proves it.

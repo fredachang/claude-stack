@@ -10,16 +10,17 @@ argument-hint: <what to build or change>
 Chain the steps. Each one is also usable on its own.
 
 1. **Analyze.** Follow the `analyze` skill on the area the request touches. Skip it when the change is one or two files with an obvious approach, and say so.
-2. **Plan.** Follow the `spec` skill.
-3. **Stop for my go.** Show the whiteboard link, the plan link and the decisions that are mine. My go covers building, pushing the branches and opening the PRs. Until then, write no code.
-4. **Build each PR, bottom first.** For each PR in the plan:
+2. **Ground.** When the request depends on an external rule or specification, follow the `ground` skill. Otherwise skip it.
+3. **Plan.** Follow the `spec` skill.
+4. **Stop for my go.** Show the whiteboard link, the plan link and the decisions that are mine. My go covers building, pushing the branches and opening the PRs. Until then, write no code.
+5. **Build each PR, bottom first.** For each PR in the plan:
    1. Create its branch from its base. Use the repo's `gh-stack` or `graphite` skill when it has one.
    2. Build it following the `execute` skill. Only that PR's section of the plan.
    3. Run the repo's typecheck, lint and tests, then commit the build.
    4. Spawn a fresh `clean` agent with the branch and base. It leaves its edits uncommitted, so `git diff` shows only what it changed. Read that diff yourself. Do not trust its summary. Drop any edit that changes behavior.
    5. Run the gates again, then commit the cleanup as its own commit. The working tree is clean before the next PR starts.
-5. **Open the PRs.** Push and open each PR against its base, ready for review, with titles and bodies per the repo's conventions. Each body opens with `## Intent`, taken from that PR's intent in the plan and corrected if the build changed it. For a PR that changes UI, follow the `pr-screenshots` skill.
-6. **Hand back.** One line per PR: link, the intent it delivers, gate results. Then the problems `clean` reported for a human, anything left out, and anything that deviated from the plan.
+6. **Open the PRs.** Push and open each PR against its base, ready for review, with titles and bodies per the repo's conventions. Each body opens with `## Intent`, taken from that PR's intent in the plan and corrected if the build changed it. For a PR that changes UI, follow the `pr-screenshots` skill.
+7. **Hand back.** One line per PR: link, the intent it delivers, gate results. Then the problems `clean` reported for a human, anything left out, and anything that deviated from the plan.
 
 ## Rules
 

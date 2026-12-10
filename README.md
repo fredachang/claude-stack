@@ -6,10 +6,11 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | --- | --- | --- |
 | `/intent` | skill | Restates my goal and ranked priorities before work, and puts them at the top of every plan and PR. |
 | `/analyze` | skill | How the code works today, as a whiteboard. |
+| `/ground` | skill | What a specification or government rule says, from the primary source: a plain answer first, quoted evidence underneath, gaps named. |
 | `/spec` | skill | A stack of independently deployable PRs, each with its own intent, as an artifact. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `clean` | agent | Independent review and cleanup of the current branch. |
-| `/flow` | skill | Analyze, plan, wait for go, then build and clean each PR. Each PR description opens with its intent. |
+| `/flow` | skill | Analyze, ground, plan, wait for go, then build and clean each PR. Each PR description opens with its intent. |
 | `/dummie` | skill | Re-explain the last response simply. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
@@ -27,12 +28,14 @@ flowchart TD
 
   subgraph pipeline["/flow runs these in order"]
     analyze["/analyze"]
+    ground["/ground"]
     spec["/spec"]
     execute["/execute"]
     clean(["clean"])
     screenshots["/pr-screenshots"]
 
     analyze -->|how the code works today| spec
+    ground -->|what the rules say, when a rule drives the change| spec
     spec -->|the plan, after my go| execute
     execute -->|each built PR| clean
     clean -->|PRs that change UI| screenshots
@@ -51,18 +54,6 @@ flowchart TD
   instructions -.->|PR changes UI| screenshots
   clean -.->|reads the same preferences| execute
 ```
-
-## Where intent shows up
-
-`/intent` restates my goal, ranked priorities (must / matters / don't care), the trade-off it will make, what is out of scope and its least sure guess. It only stops for my answer when that guess would change the approach. The intent then travels with the work:
-
-| Where | What it carries |
-| --- | --- |
-| Chat, before any work | The full restatement, under 10 lines. |
-| `/analyze` whiteboard | A note at the top: the question and what I most want to learn. |
-| `/spec` plan | An Intent block above the stack diagram, and an Intent field on every PR. |
-| PR description | `## Intent` first, from the plan, corrected if the build changed it. |
-| Final report | Which priority won each trade-off. |
 
 ## Install
 
