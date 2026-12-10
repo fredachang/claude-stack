@@ -20,7 +20,7 @@ Square boxes are skills, rounded boxes are agents. A solid arrow means "loads or
 
 ```mermaid
 flowchart TD
-  instructions[/"CLAUDE.md"/]
+  instructions["CLAUDE.md"]
 
   flow["/flow"]
   analyze["/analyze"]
@@ -33,7 +33,7 @@ flowchart TD
   clean(["clean"])
   verifier(["audit-verifier"])
 
-  review["code-review<br/>built into Claude Code"]
+  review["code-review, built into Claude Code"]
 
   instructions -->|before any code| execute
   instructions -->|PR changes UI| screenshots
@@ -49,6 +49,8 @@ flowchart TD
   audit -->|runs| review
   audit -->|one per finding| verifier
 ```
+
+## Install
 
 ```sh
 git clone https://github.com/fredachang/claude-stack.git ~/claude-stack
