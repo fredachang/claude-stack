@@ -65,7 +65,13 @@ main > section { border-top: 1px solid var(--rule); padding-top: var(--s4); disp
 /* Lists: ul for a set, ol for a sequence or a rank. */
 ul, ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: var(--s2); }
 
-/* Badge: one shape. .solid for a PR number. Plain for a name, .ok for quoted or must, .warn for inferred or not found. */
+/* Description: a dl with the parts Why, What and Key changes. */
+dl { margin: 0; display: flex; flex-direction: column; gap: var(--s1); }
+dt { font-size: 14px; font-weight: 600; }
+dd { margin: 0; }
+dd + dt { margin-top: var(--s2); }
+
+/* Badge: one shape. .solid for a PR number. Plain for a name, .ok for quoted, must or you said, .warn for inferred, not found or my call. */
 .badge { font-family: var(--font-mono); font-size: 12px; font-weight: 500; line-height: 1.5; padding: 0 6px; border: 1px solid var(--rule); border-radius: var(--radius-small); color: var(--muted); white-space: nowrap; }
 .badge.solid { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 .badge.ok { color: var(--accent); border-color: var(--accent); }
@@ -130,6 +136,8 @@ tbody tr:last-child td { border-bottom: none; }
     <ul>
       <li><a href="#context">Context</a></li>
       <li><a href="#intent">Intent</a></li>
+      <li><a href="#product-decisions">Key product decisions</a></li>
+      <li><a href="#technical-decisions">Key technical decisions</a></li>
       <li><a href="#stack">Stack</a></li>
       <li><a href="#pull-requests">Pull requests</a>
         <ul>
@@ -138,7 +146,7 @@ tbody tr:last-child td { border-bottom: none; }
         </ul>
       </li>
       <li><a href="#out-of-scope">Out of scope</a></li>
-      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#questions">Questions</a></li>
     </ul>
   </nav>
 
@@ -147,6 +155,7 @@ tbody tr:last-child td { border-bottom: none; }
     <div class="field">
       <h4>Today</h4>
       <div class="field-body">
+      <!-- Key findings only: a handful of bullets for the whole Context section. -->
       <p>{{How the code behaves now, with <code>file:line</code>.}}</p>
       </div>
     </div>
@@ -190,6 +199,48 @@ tbody tr:last-child td { border-bottom: none; }
     </div>
   </section>
 
+  <!-- The two decision tables have the same form. One row for each decision. Keep the number when a row changes.
+       Source badge: you said (.ok), app pattern (plain, with the place after it) or my call (.warn). A my call that is also a question has that badge too. -->
+  <section id="product-decisions">
+    <h2>Key product decisions</h2>
+    <!-- What the user sees and does, for the whole plan, in the order the user meets them.
+         One statement in the user's words, with the value. No file names and no identifiers.
+         Remove this section, and its Contents link, when the change has nothing that a user sees or does. -->
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="num">#</th><th>Decision</th><th>Source</th><th>Shapes</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>{{Where the user starts.}}</td><td><span class="badge ok">you said</span></td><td><span class="badge solid">PR 2</span></td></tr>
+          <tr><td class="num">2</td><td>{{What shows, how many and in what order, with the value.}}</td><td><span class="badge">app pattern</span> {{the place}}</td><td><span class="badge solid">PR 2</span></td></tr>
+          <tr><td class="num">3</td><td>{{Decision, and the reason in a few words.}}</td><td><span class="badge warn">my call</span> <span class="badge">Question 1</span></td><td><span class="badge solid">PR 1</span> <span class="badge solid">PR 2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="technical-decisions">
+    <h2>Key technical decisions</h2>
+    <!-- The choices that shape every PR, base layer first: Data, Server, API, Client, Rollout. Skip a layer with no decision.
+         One statement that a reviewer could disagree with, and the reason or the rejected option in a few words. -->
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="num">#</th><th>Layer</th><th>Decision</th><th>Source</th><th>Shapes</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Data</td><td>{{Decision, and the reason or the rejected option.}}</td><td><span class="badge ok">you said</span></td><td><span class="badge solid">PR 1</span></td></tr>
+          <tr><td class="num">2</td><td>Server</td><td>{{Decision, and the reason or the rejected option.}}</td><td><span class="badge">app pattern</span> {{the place}}</td><td><span class="badge solid">PR 2</span></td></tr>
+          <tr><td class="num">3</td><td>Rollout</td><td>{{Decision, and the reason or the rejected option.}}</td><td><span class="badge warn">my call</span></td><td><span class="badge solid">PR 1</span> <span class="badge solid">PR 2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Data shape: required when the change touches the schema. Without a schema change, keep it only when a new type or state carries the change. -->
+    <div class="field">
+      <h4>Data shape</h4>
+      <div class="field-body">
+<pre><code>{{the tables, columns, types, events or state that the change introduces, and what it removes}}</code></pre>
+      </div>
+    </div>
+  </section>
+
   <section id="stack">
     <h2>Stack</h2>
     <ul class="stack">
@@ -204,7 +255,8 @@ tbody tr:last-child td { border-bottom: none; }
   <section id="pull-requests">
     <h2>Pull requests</h2>
 
-    <!-- One article for each PR, bottom of the stack first, with id pr-1, pr-2 and so on. Each PR has these six fields, with these names, in this order. -->
+    <!-- One article for each PR, bottom of the stack first, with id pr-1, pr-2 and so on.
+         The plan-level page shows the title and the Intent only. The file that the spec-pr agent writes from pr.html then takes the place of the whole article. -->
     <article class="pr" id="pr-1">
       <header>
         <span class="badge solid">PR 1</span>
@@ -217,79 +269,6 @@ tbody tr:last-child td { border-bottom: none; }
         <p>{{Two lines at most.}}</p>
         </div>
       </div>
-
-      <div class="field">
-        <h4>Core changes</h4>
-        <div class="field-body">
-        <!-- One item for each file the PR changes, test files excluded. Add (new) or (deleted) after the path when it applies. -->
-        <ul>
-          <li><code>{{file path}}</code>: {{change, in one line}}</li>
-        </ul>
-        </div>
-      </div>
-
-      <div class="field">
-        <h4>Behaviour</h4>
-        <div class="field-body">
-        <!-- The decision rule is a sequence, so an ol. Name the Context rule in a badge. -->
-        <ol>
-          <li>{{Step.}} <span class="badge">Rule A</span></li>
-        </ol>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>{{Input}}</th><th>{{Result}}</th></tr></thead>
-            <tbody>
-              <tr><td>{{Example}}</td><td>{{Result}}</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <!-- Notes such as "not special-cased" or "unchanged" are items of one ul. -->
-        <ul>
-          <li>{{Note.}}</li>
-        </ul>
-        </div>
-      </div>
-
-      <div class="field">
-        <h4>Assumptions</h4>
-        <div class="field-body">
-        <ul>
-          <li>{{Step, the assumption, and what a user sees if it is wrong.}}</li>
-        </ul>
-        </div>
-      </div>
-
-      <div class="field">
-        <h4>Sketch</h4>
-        <div class="field-body">
-        <!-- The code a reviewer reads first. A comment with the file name is above each part. -->
-        <p>{{One line on what the sketch shows.}}</p>
-<pre><code>// {{file}}: {{the new or changed types}}
-
-// {{file}}
-{{the signature of each load-bearing function, with a pseudocode body}}
-
-// {{caller}}: {{the call site that changes}}</code></pre>
-        </div>
-      </div>
-
-      <div class="field">
-        <h4>Tests</h4>
-        <div class="field-body">
-        <!-- One group for each test file: a p with the path, then a table. Add the new badge to the p when the PR creates the file.
-             Status badge: new (.ok) or changed (plain). A check after deploy is a last group with the label "After deploy".
-             No text after the last group. When there are no tests, replace the groups with one p: "None" and the reason. -->
-        <p><code>{{test file path}}</code> <span class="badge ok">new</span></p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Proves</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td>{{The behaviour the test proves.}}</td><td><span class="badge ok">new</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        </div>
-      </div>
     </article>
   </section>
 
@@ -300,19 +279,28 @@ tbody tr:last-child td { border-bottom: none; }
     </ul>
   </section>
 
-  <section id="decisions">
-    <h2>Decisions</h2>
-    <!-- One field for each decision, numbered, the one that blocks the most first.
-         Badge: blocks build (.warn), before merge (plain) or after deploy (plain). -->
+  <section id="questions">
+    <h2>Questions</h2>
+    <!-- One field for each open choice that only I can make, numbered, the one that blocks the most first.
+         Badge: blocks build (.warn), before merge (plain) or after deploy (plain).
+         After I answer, the badge becomes answered (.ok) and an Answered line goes first. -->
     <div class="field">
-      <h4>1. {{The decision, as a short question}} <span class="badge warn">blocks build</span></h4>
+      <h4>{{n}}. {{The choice, as a short question}} <span class="badge ok">answered</span></h4>
+      <div class="field-body">
+        <p>Answered: {{the option, the reason and the date. Or "Recommended option, by default" and the date.}}</p>
+        <p>Recommended: {{the option and the reason.}}</p>
+        <p>Other option: {{the option and its cost.}}</p>
+      </div>
+    </div>
+    <div class="field">
+      <h4>1. {{The choice, as a short question}} <span class="badge warn">blocks build</span></h4>
       <div class="field-body">
         <p>Recommended: {{the option and the reason.}}</p>
         <p>Other option: {{the option and its cost.}}</p>
       </div>
     </div>
     <div class="field">
-      <h4>2. {{The decision, as a short question}} <span class="badge">before merge</span></h4>
+      <h4>2. {{The choice, as a short question}} <span class="badge">before merge</span></h4>
       <div class="field-body">
         <p>Recommended: {{the option and the reason.}}</p>
         <p>Other option: {{the option and its cost.}}</p>

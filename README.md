@@ -7,10 +7,11 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | `/intent` | skill | Restates my goal and ranked priorities before work, and puts them at the top of every plan and PR. |
 | `/analyze` | skill | How the code works today, as a whiteboard. |
 | `/ground` | skill | What a specification or government rule says, from the primary source: a plain answer first, quoted evidence underneath, gaps named. |
-| `/spec` | skill | A stack of independently deployable PRs, each with its own intent, as an artifact. |
+| `/spec` | skill | A stack of independently deployable PRs under one set of key product and technical decisions, each PR with its own intent, as an artifact. |
+| `spec-pr` | agent | Writes the detail of one PR of a plan, under the plan's key decisions. Used by `/spec`. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `clean` | agent | Independent review and cleanup of the current branch. |
-| `/flow` | skill | Restate the intent, ground, analyze, plan, wait for go, then build and clean each PR. Each PR description opens with its intent. |
+| `/flow` | skill | Restate the intent, ground, analyze, plan, wait for go, then build and clean each PR. Each PR description opens with its description and intent from the plan. |
 | `/dummie` | skill | Re-explain the last response simply. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
@@ -30,6 +31,7 @@ flowchart TD
     ground["/ground<br/>session model"]
     analyze["/analyze<br/>Fable"]
     spec["/spec<br/>Fable"]
+    specpr(["spec-pr<br/>Opus"])
     execute["/execute<br/>session model"]
     clean(["clean<br/>session model"])
     screenshots["/pr-screenshots<br/>session model"]
@@ -37,7 +39,8 @@ flowchart TD
     intent -->|my goal and priorities| ground
     ground -->|what the rules say, when a rule drives the change| analyze
     analyze -->|the rules and how the code works today| spec
-    spec -->|the plan, after my go| execute
+    spec -->|one per PR: the plan-level page| specpr
+    specpr -->|the plan, after my go| execute
     execute -->|each built PR| clean
     clean -->|PRs that change UI| screenshots
   end
@@ -61,6 +64,7 @@ The `model` line in the frontmatter of a skill or an agent sets its model. A ste
 | Step | Model | Why |
 | --- | --- | --- |
 | `/intent`, `/analyze`, `/spec` | Fable | These steps set the direction of the change, so an error here costs the most. |
+| `spec-pr` | Opus | The decisions are already made at the plan level, so the detail of a PR does not need Fable. |
 | `/ground`, `/execute`, `/pr-screenshots`, `/flow`, `/audit`, `/dummie` | Session model | No `model` line. |
 | `clean`, `audit-verifier` | Session model | No `model` line. An agent uses the model of the chat that spawns it. |
 
@@ -79,5 +83,5 @@ The first line is only needed on a new machine. `link.sh` symlinks everything in
 
 - A preference: edit `skills/execute/SKILL.md`. The `clean` agent reads the same file.
 - What a restatement or a PR's intent must say: edit `skills/intent/SKILL.md`.
-- How replies and outputs are written: the Writing section of `CLAUDE.md`. It is a trial of Simplified Technical English.
+- What the plan level of a plan must say: edit `skills/spec/SKILL.md`. What a PR section must say: edit `agents/spec-pr.md`.
 - A new skill: add `skills/<name>/SKILL.md` with `name` and `description` frontmatter, then `./link.sh`.
