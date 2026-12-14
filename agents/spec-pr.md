@@ -3,6 +3,7 @@ name: spec-pr
 description: Writes the section of one PR in a `/spec` plan, with its description, core changes, behaviour, assumptions, sketch and tests. Spawn one fresh agent per PR, with the plan file, the PR number, the scope lines and the output path.
 model: opus
 tools: Read, Grep, Glob, Bash, Write
+skills: test
 ---
 
 # Write one PR of a plan
@@ -39,9 +40,8 @@ Use these names, in this order. Do not add, rename, remove or reorder a field. W
 ## Rules
 
 - A choice that the plan did not settle, and that I might overrule, is not yours to bury in Behaviour. Make the choice, write the section with it, and report it.
-- Test through the highest function a caller uses, such as the built request, not each helper below it. Test a helper directly only when the caller cannot reach one of its branches.
-- One test for each different result, not for each example. Examples with the same result are rows of one table-driven test. The Behaviour table already lists the examples, so do not repeat them as tests.
-- Do not test what the type checker, lint or the schema already enforces.
+- Choose each test by the Rules section of the `test` skill, preloaded into your context. If it is not there, read `~/.claude/skills/test/SKILL.md` first. Its Scope, Steps and Report do not apply to you: you plan tests and do not write them.
+- The Behaviour table already lists the examples, so do not repeat them as tests.
 - Do not add a test to fill a type. If a PR seems to need more than a few tests, merge the ones with the same result into one table-driven test.
 - Never show a test count without the list of tests it counts.
 - The data shape is in the plan. Your Sketch shows only the part that this PR adds.

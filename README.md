@@ -11,6 +11,7 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | `spec-pr` | agent | Writes the detail of one PR of a plan, under the plan's key decisions. Used by `/spec`. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `clean` | agent | Independent review and cleanup of the current branch. |
+| `/test` | skill | A test engineer: adds tests for critical flows, and moves or removes tests that are redundant or at the wrong level. |
 | `/flow` | skill | Restate the intent, ground, analyze, plan, wait for go, then build and clean each PR. Each PR description opens with its description and intent from the plan. |
 | `/dummie` | skill | Re-explain the last response simply. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |

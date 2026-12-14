@@ -15,7 +15,8 @@ How I want code written. The repo's own rules (`CLAUDE.md`, `AGENTS.md`, lint) w
 - **Data shape first.** Name the types, tables or state, then write the logic.
 - **Subtract before you add.** Remove dead code, obsolete paths and redundant guards before building on them. Build for observed use, not speculative cases.
 - **Fix root causes.** Reproduce and trace a failure before changing code. A guard that hides the symptom is not a fix.
-- **Prove it works.** A green build is not the feature working. Drive the real path and check its side effects. Tests assert what a caller can observe.
+- **Prove it works.** A green build is not the feature working. Drive the real path and check its side effects.
+- **Test by the rules.** When you add or change a test, follow the Rules section of the `test` skill. Do not run its Steps: a review of other tests is a separate request.
 - **Finish with the gates.** Run the repo's typecheck, lint and tests before saying it is done, and report what failed.
 
 ## Structure
