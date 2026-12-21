@@ -19,7 +19,7 @@ Before any work, reply with this and nothing else. Under 10 lines.
 
 The intent I confirmed, or did not correct, travels with the work. Anything I or a reviewer will read states it at the top, before the detail.
 
-- **A plan, whiteboard or other artifact** has an **Intent** block before the detail: the goal and the ranked priorities. In a `/spec` plan it follows the Context block, so the reader sees what was found before what was decided.
+- **A plan, whiteboard or other artifact** has an **Intent** block before the detail: the goal and the ranked priorities.
 - **Each PR in a stack** has its own **Intent**: the part of the goal this PR delivers, the priority that governs it, and what it deliberately does not care about. Two lines at most.
 - **A PR description** opens with `## Intent`, copied from the plan and corrected if the build changed it. When the plan gives the PR a Description, `## Description` comes first, copied the same way, and `## Intent` follows it.
 - **A final report** says which priority won each trade-off.
