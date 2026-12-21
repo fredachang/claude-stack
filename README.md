@@ -13,6 +13,7 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | `clean` | agent | Independent review and cleanup of the current branch. |
 | `/test` | skill | A test engineer: adds tests for critical flows, and moves or removes tests that are redundant or at the wrong level. |
 | `/flow` | skill | Restate the intent, ground, analyze, scope, plan, wait for go, then build and clean each PR. Each PR description opens with its description and intent from the plan. |
+| `/hub` | skill | One artifact for each feature, with a live tab for each analysis, scope, mock, plan and screenshot page. |
 | `/dummie` | skill | Re-explain the last response simply. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
@@ -65,7 +66,7 @@ The `model` line in the frontmatter of a skill or an agent sets its model. A ste
 | Step | Model | Why |
 | --- | --- | --- |
 | `/intent`, `/analyze`, `/scope`, `/spec` | Fable | These steps set the direction of the change, so an error here costs the most. |
-| `/ground`, `/execute`, `/pr-screenshots`, `/flow`, `/audit`, `/dummie` | Session model | No `model` line. |
+| `/ground`, `/execute`, `/pr-screenshots`, `/hub`, `/flow`, `/audit`, `/dummie` | Session model | No `model` line. |
 | `clean`, `audit-verifier` | Session model | No `model` line. An agent uses the model of the chat that spawns it. |
 
 To change a model, edit the `model` line in `skills/<name>/SKILL.md` or `agents/<name>.md`.

@@ -1,0 +1,15 @@
+---
+name: hub
+description: Keep one hub artifact for each feature, with a tab for each artifact of that feature, embedded live. Use after a skill publishes an artifact for a feature, and for /hub.
+argument-hint: [feature]
+---
+
+# Hub
+
+One hub page collects the artifacts of one feature. A feature can have many branches and PRs.
+
+- Name the feature in two to four words from the intent goal. Title the hub `Hub: <feature>`. Find it with `list_artifacts` and the query `Hub:`. If none matches, create it. If more than one can match, ask me.
+- Give each artifact one tab: `Analysis`, `Scope`, `Mock: <screen>`, `Plan`, `Screenshots: PR #<number>`. Embed the artifact live (artifacts `guide` embedding topic first). Never copy its content.
+- If a tab with the same name exists, replace its embed. The child artifact keeps its own versions.
+- Keep `Overview` as the first tab: the intent, each PR with its branch, status and link, and the open decisions.
+- Give me the hub link. Tell me to share each child artifact with each person who gets the hub.

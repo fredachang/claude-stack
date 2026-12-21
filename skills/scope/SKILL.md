@@ -13,4 +13,4 @@ The scope is the deliverable. Write no production code.
 - Write a PRD for the feature from these decisions: a table with two columns, requirement and priority. Write each requirement as one short sentence. Give each a priority of high, medium or low.
 - Put anything that is not in the requirements in an out of scope section.
 - If the feature changes UX or UI, mock those changes (`guide` with intent `design` first).
-- Publish an artifact (`guide` first): intent, product decisions, PRD, out of scope, a link to each mock. In chat give the link and ask open questions with the question tool, max four, recommendation first. Wait for my approval before `spec`.
+- Publish an artifact (`guide` first): intent, product decisions, PRD, out of scope, a link to each mock. Add it and each mock to the feature hub per `hub`. In chat give the link and ask open questions with the question tool, max four, recommendation first. Wait for my approval before `spec`.
