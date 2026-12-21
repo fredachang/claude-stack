@@ -1,6 +1,6 @@
 ---
 name: flow
-description: Run a change end to end. Restate the intent, analyze, plan a stack, wait for my go, then build and clean each PR. Use for /flow.
+description: Run a change end to end. Restate the intent, analyze, scope for my approval, plan a stack, wait for my go, then build and clean each PR. Use for /flow.
 disable-model-invocation: true
 argument-hint: <what to build or change>
 ---
@@ -9,7 +9,7 @@ argument-hint: <what to build or change>
 
 Chain the skills end to end.
 
-- Follow `intent`, then `ground` if an external rule applies, then `analyze` with findings in chat and no whiteboard (skip for one or two obvious files), then `spec`.
+- Follow `intent`, then `ground` if an external rule applies, then `analyze` with findings in chat and no whiteboard (skip for one or two obvious files), then `scope`. Wait for my approval of the scope, then follow `spec`.
 - Stop for my go with the plan link, key decisions and my questions. Write no code before it.
 - Per PR, bottom first: branch from its base, build with `execute`, pass the gates, commit. Then spawn a fresh `clean` agent, read its diff yourself, drop behaviour changes, rerun gates, commit separately.
 - Push and open each PR with `## Description` and `## Intent` copied from the plan; fix the plan first if they changed. UI PRs follow `pr-screenshots`.
