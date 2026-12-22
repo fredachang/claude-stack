@@ -12,5 +12,5 @@ How I want code written. Repo rules (`CLAUDE.md`, `AGENTS.md`, lint) win.
 - **Comments.** Do not add comments. Make the code its own documentation.
 - **Separation of concerns.** Give each unit one concern.
 - **Naming.** Follow the naming patterns that exist. Do not invent a domain concept that does not exist yet, unless it is absolutely necessary.
-- **Ship first.** When the code is complete and the gates pass, commit, push and open the PR. Do this before any screenshot work. Skip this rule for a review, or if your brief or another skill says not to commit.
+- **Ship first.** When the code is complete and the gates pass, commit, push and open the PR. Do this before any screenshot work. Skip this rule for a review, or if your brief or another skill sets a different order or says not to commit.
 - **Planned PRs.** If you build a PR from a plan, finish with the **Done** step of the `hub` skill.
