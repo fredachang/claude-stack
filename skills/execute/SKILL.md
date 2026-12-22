@@ -12,3 +12,4 @@ How I want code written. Repo rules (`CLAUDE.md`, `AGENTS.md`, lint) win.
 - **Comments.** Do not add comments. Make the code its own documentation.
 - **Separation of concerns.** Give each unit one concern.
 - **Naming.** Follow the naming patterns that exist. Do not invent a domain concept that does not exist yet, unless it is absolutely necessary.
+- **Planned PRs.** If you build a PR from a plan, finish with the **Done** step of the `hub` skill.
