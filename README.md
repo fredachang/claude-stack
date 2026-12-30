@@ -1,6 +1,6 @@
 # claude-stack
 
-My skills, agent and instructions for Claude Code, used in every repo.
+My skills, agents and instructions for Claude Code, used in every repo.
 
 | Name | Kind | Use |
 | --- | --- | --- |
@@ -9,11 +9,12 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | `/spec` | skill | A stack of small PRs with key decisions and a high-level design, as an artifact. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `/flow` | skill | Ground, analyze, plan, wait for go, then build each PR. |
-| `/hub` | skill | One artifact for each feature, with a tab for each skill: analyze and ground, spec, and screenshots. |
+| `/hub` | skill | One artifact for each feature, with a tab for each skill: analyze and ground, spec, PR plans, and screenshots. |
 | `/dummie` | skill | Re-explain the last response simply. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
 | `audit-verifier` | agent | Checks one review finding and proposes a fix. Used by `/audit`. |
+| `pr-planner` | agent | Investigates one `deep` PR and returns a detailed build plan. Used by `/spec` just before the build. |
 
 ## How they fit together
 
@@ -28,12 +29,15 @@ flowchart TD
     ground["/ground<br/>session model"]
     analyze["/analyze<br/>Fable"]
     spec["/spec<br/>Fable"]
+    planner(["pr-planner<br/>Fable"])
     execute["/execute<br/>session model"]
     screenshots["/pr-screenshots<br/>session model"]
 
     ground -->|what the rules say, when a rule drives the change| analyze
     analyze -->|the rules and how the code works today| spec
-    spec -->|the plan, after my go| execute
+    spec -->|light PR, after my go| execute
+    spec -->|deep PR, after my go| planner
+    planner -->|the detailed plan, checked against the spec| execute
     execute -->|PRs that change UI| screenshots
   end
 
@@ -54,7 +58,7 @@ The `model` line in the frontmatter of a skill or an agent sets its model. A ste
 
 | Step | Model | Why |
 | --- | --- | --- |
-| `/analyze`, `/spec` | Fable | These steps set the direction of the change, so an error here costs the most. |
+| `/analyze`, `/spec`, `pr-planner` | Fable | These steps set the direction of the change, so an error here costs the most. |
 | `/ground`, `/execute`, `/pr-screenshots`, `/hub`, `/flow`, `/audit`, `/dummie` | Session model | No `model` line. |
 | `audit-verifier` | Session model | No `model` line. An agent uses the model of the chat that spawns it. |
 

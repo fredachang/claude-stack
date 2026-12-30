@@ -13,6 +13,7 @@ One hub page collects the artifacts of one feature. A feature can have many bran
   - `Overview`: the goal, each PR with its branch, status and link, and the open decisions.
   - `Analyze & ground`: the `analyze` and `ground` pages.
   - `Spec`: the `spec` page, with its design and mocks.
+  - `PR plans`: the `pr-planner` plans, in PR order.
   - `Screenshots`: the `pr-screenshots` pages, in PR order.
 - **Embed.** Embed each artifact live under its own heading (artifacts `guide` embedding topic first). Never copy its content. If the artifact is there already, replace its embed. The child artifact keeps its own versions.
 - **Done.** After you build a PR from a plan, compare the diff with its plan. In `Overview`, set the PR status to `done`. Under the PR, list each deviation: what the plan said, what you did, and why. If there is none, write `No deviations`. If a deviation changes a later PR, name that PR.
