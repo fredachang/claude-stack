@@ -9,7 +9,7 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | `/spec` | skill | A stack of small PRs with key decisions and a high-level design, as an artifact. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `/flow` | skill | Ground, analyze, plan, wait for go, then build each PR. |
-| `/hub` | skill | One artifact for each feature, with a live tab for each analysis, mock, plan and screenshot page. |
+| `/hub` | skill | One artifact for each feature, with a tab for each skill: analyze and ground, spec, and screenshots. |
 | `/dummie` | skill | Re-explain the last response simply. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
