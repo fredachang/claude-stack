@@ -9,7 +9,7 @@ argument-hint: [feature]
 One artifact holds all the pages of one feature. A feature can have many branches and PRs.
 
 - **Find.** Name the feature in two to four words from its goal. Title the hub `Hub: <feature>`. Find it with `list_artifacts` and the query `Hub:`. If none matches, create it. If more than one can match, ask me.
-- **Tabs.** `index.html` holds only these tabs, in this order. Add a tab only when it has content. Add no overview or summary.
+- **Tabs.** `index.html` holds only the `ticket` line and these tabs, in this order. Add a tab only when it has content. Add no overview or summary.
   - `Analyze & ground`: `analyze.html`, `ground.html`.
   - `Spec`: `spec.html`.
   - `Deep PR plans`: `pr-<n>-plan.html`, only for `deep` PRs.
