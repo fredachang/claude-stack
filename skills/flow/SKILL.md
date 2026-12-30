@@ -9,7 +9,7 @@ argument-hint: <what to build or change>
 
 Chain the skills end to end.
 
-- **Hub.** Keep one hub for the feature per `hub`. Every artifact of the flow goes to it.
+- **Hub.** Keep one hub for the feature per `hub`. Every page of the flow goes in it.
 - **Plan.** Follow `ground` if an external rule applies, then `analyze` (always, even for a small change), then `spec`.
 - **Go.** Stop for my go with the plan link and whether any decisions are open. Do not list them in chat. Write no code before it.
 - **Build.** Per PR, bottom first: branch from its base, run the **Deep plan** step of `spec` if the PR is `deep`, build with `execute`, pass the gates, commit.

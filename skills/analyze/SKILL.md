@@ -11,5 +11,5 @@ Describe how the code works today. Change nothing.
 
 - **Read.** Read the code. For a wide area, spawn parallel `Explore` agents for conclusions with file pointers.
 - **Find.** Find the entry points, flow, data shapes and boundaries.
-- **Publish.** Publish an artifact (artifacts `guide` first). Show the high-level architecture succinctly. Add it to the feature hub per `hub`.
+- **Publish.** Show the high-level architecture succinctly on a page (artifacts `guide` first). For a feature, publish it as `analyze.html` in the hub per `hub`. Otherwise, publish it as its own artifact.
 - **Evidence.** Base every claim on code you read and mark inferences. Recommendations belong in `/spec`.

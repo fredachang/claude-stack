@@ -13,4 +13,4 @@ Answer from the primary source, in plain words. Change no code.
 - **Exact.** Keep the plain answer exact: "must" stays "must", and exceptions and dates stay. Quote verbatim; the Writing rules never apply to quotes.
 - **Gaps.** A gap is an answer. Say when the source is silent, ambiguous or possibly outdated.
 - **Report.** Reply with a plain answer first, for a newcomer, with one example. Mark inferences and gaps. Then an evidence table, then open questions.
-- **Hub.** If the question is for a feature, also publish the report as an artifact (artifacts `guide` first). Keep one page for each feature. Add it to the feature hub per `hub`.
+- **Hub.** If the question is for a feature, also publish the report as `ground.html` in the hub per `hub` (artifacts `guide` first). Keep one page for each feature.
