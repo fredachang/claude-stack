@@ -11,9 +11,9 @@ The plan is the deliverable. Write no production code.
 
 **Page.** One artifact per spec (`guide` first), same link for every edit: goal, decisions, design, open questions (omit if none). Add it to the feature hub per `hub`. Decisions go there, not in chat.
 
-- **Ground.** Run `analyze` on the area, its patterns and code that shares it, unless chat has it. Use `ground` for external rules. Do not repeat an approved `scope`.
-- **Goal.** What I want and why, from `intent`, in short bullets.
-- **Decisions.** Key if it changes what users see, forces a re-plan across PRs or is hard to change later; settle others from repo patterns. New concept names are key: offer 2–3. Group as **In scope**, **Out of scope** (only if expected or costly to add) and **Side effects** (major: now, after, avoidable?), with options and a recommendation. If any need me, give the link and wait. If one changes the scope, update that first.
+- **Ground.** Run `analyze` on the area, its patterns and code that shares it, unless chat has it. Use `ground` for external rules.
+- **Goal.** What I want and why, in short bullets.
+- **Decisions.** Key if it changes what users see, forces a re-plan across PRs or is hard to change later; settle others from repo patterns. New concept names are key: offer 2–3. Group as **In scope**, **Out of scope** (only if expected or costly to add) and **Side effects** (major: now, after, avoidable?), with options and a recommendation. If any need me, give the link and wait.
 - **Design.** Data shapes and schemas in full. Services, repositories, server utils: a table for each kind with name, status (`new`, `changed`, `removed`, `used`), role. UI: up to three mocks.
 - **Split.** Recommend the simplest to review. Removals, renames, refactors and schema changes first; lowest layer up; backend apart from frontend. One goal line per PR; name any that cannot deploy alone.
 - **Open questions.** Remaining key decisions, with options and a recommendation. Do not pause.
