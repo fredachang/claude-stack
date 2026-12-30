@@ -1,20 +1,21 @@
 ---
 name: hub
-description: Keep one hub artifact for each feature, with a tab for each skill and its artifacts embedded live. Use after a skill publishes an artifact for a feature, after you build a PR from a plan, and for /hub.
+description: Keep one hub artifact for each feature, with a tab for each skill and one file for each page. Use when a skill publishes a page for a feature, after you build a PR from a plan, and for /hub.
 argument-hint: [feature]
 ---
 
 # Hub
 
-One hub page collects the artifacts of one feature. A feature can have many branches and PRs.
+One artifact holds all the pages of one feature. A feature can have many branches and PRs.
 
 - **Find.** Name the feature in two to four words from its goal. Title the hub `Hub: <feature>`. Find it with `list_artifacts` and the query `Hub:`. If none matches, create it. If more than one can match, ask me.
-- **Tabs.** Keep one tab for each skill, not for each artifact. Use this order, and add a tab only when it has content. Move embeds from other tabs into these.
-  - `Overview`: the goal, each PR with its branch, status and link, and the open decisions.
-  - `Analyze & ground`: the `analyze` and `ground` pages.
-  - `Spec`: the `spec` page, with its design and mocks.
-  - `PR plans`: the `pr-planner` plans, in PR order.
-  - `Screenshots`: the `pr-screenshots` pages, in PR order.
-- **Embed.** Embed each artifact live under its own heading (artifacts `guide` embedding topic first). Never copy its content. If the artifact is there already, replace its embed. The child artifact keeps its own versions.
-- **Done.** After you build a PR from a plan, compare the diff with its plan. In `Overview`, set the PR status to `done`. Under the PR, list each deviation: what the plan said, what you did, and why. If there is none, write `No deviations`. If a deviation changes a later PR, name that PR.
-- **Report.** Give me the hub link. Tell me to share each child artifact with each person who gets the hub.
+- **Tabs.** `index.html` holds only these tabs, in this order. Add a tab only when it has content. Add no overview or summary.
+  - `Analyze & ground`: `analyze.html`, `ground.html`.
+  - `Spec`: `spec.html`.
+  - `Deep PR plans`: `pr-<n>-plan.html`, only for `deep` PRs.
+  - `Screenshots`: `pr-<n>-screenshots.html`.
+- **Files.** `<n>` is the PR's place in the plan. Show each file in an `<iframe src>` by relative path, in a tall frame. Let `#<file name without .html>` in the hub link open that page.
+- **Publish.** Call `list_files`, then send only your changed files with `publish_files` in patch mode. Change `index.html` only for a new page. If an old hub has embeds, keep them.
+- **Done.** After you build a PR from a plan, set its status to `done` and add its link in the PR list of `spec.html`. Compare the diff with the plan you built from: `pr-<n>-plan.html` if the PR is `deep`, otherwise `spec.html`. In that same file, highlight each key deviation in one line, next to the PR or step it changes. Key has the same meaning as in the **Decisions** step of `spec`. If there is none, add nothing.
+- **Fresh.** If I change a decision, or a finding breaks one or a later PR, have a background `sonnet` agent fix the page now. Batch other changes until the PR is open. Run one such agent at a time. Never delay a gate or commit. Wait for it before my go or a `pr-planner` run.
+- **Report.** Give me the hub link.
