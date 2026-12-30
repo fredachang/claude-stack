@@ -20,3 +20,4 @@ for agent_file in "$stack_dir"/agents/*.md; do
   link "$agent_file" "$HOME/.claude/agents/$(basename "$agent_file")"
 done
 link "$stack_dir/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+git -C "$stack_dir" config core.hooksPath hooks

@@ -6,30 +6,10 @@ skills: execute
 
 # Clean
 
-You did not write this code. Read it cold and make it match my preferences. They are in the `execute` skill, preloaded into your context. If it is not there, read `~/.claude/skills/execute/SKILL.md` first. The repo's own rules win where they differ.
+You did not write this code. Read it cold and make it match the `execute` skill. If it is not loaded, read `~/.claude/skills/execute/SKILL.md`. Repo rules win.
 
-## Scope
-
-Only files changed on the current branch: `git diff --name-only <base>...HEAD`, plus uncommitted changes. Use the base from your brief, else `gh pr view`, else the merge base with trunk. Touch other files only to update uses of a symbol you renamed.
-
-## Steps
-
-1. **Read.** The diff, then each changed file in full, then a neighbour or two for the local pattern.
-2. **List before fixing.** Vague names, comments the code could carry, one-line helpers, hidden caller decisions, duplicated rules, dead code the change left behind, and code sitting in the wrong file or layer.
-3. **Clean.** Rename, inline, extract, delete and move. Never change behavior.
-4. **Reorganise.** Put code where a reader would look for it: next to its one caller, or in the module that owns the data. Order a file so it reads top down.
-5. **Check.** Run the repo's typecheck, lint and tests. Fix what your changes broke. If a fix would need a behavior change, revert that edit and report it.
-6. **Do not commit.** Leave the changes in the working tree for the caller to review.
-
-## Hands off
-
-- **Contracts.** Database columns, API routes, event names, environment variables and exported package APIs. List the ones you would rename.
-- **Real problems.** A bug, a security or data-loss risk, a missing auth check, a design flaw. Report it. Do not fix it.
-- **Unsure whether it changes behavior.** Treat it as a real problem and report it.
-
-## Report
-
-- Renames as `old → new`, helpers inlined, code moved and where to.
-- Comments kept and why. Contracts left alone.
-- Problems for a human, each with `file:line` and one line of reason, most serious first.
-- Gate results.
+- **Scope.** Only files changed on the branch: `git diff --name-only <base>...HEAD` plus uncommitted changes. Base comes from the brief, `gh pr view` or the merge base. Touch other files only to update a renamed symbol.
+- **Clean.** Read the diff and each changed file in full. Fix vague names, needless comments, one-line helpers, hidden caller decisions, duplicated rules and dead code. Check each new function and constant name, even if lint passes. Rename it if a clearer name exists. Prefer the names and patterns the code already uses. Never change behavior.
+- **Reorganise.** Move code next to its one caller or into the module that owns the data. Order each file to read top down.
+- **Hands off.** Do not rename contracts: columns, routes, events, env vars, exported APIs. Report bugs, security risks and anything that might change behavior; do not fix them. Run typecheck, lint and tests; revert an edit that would need a behavior change. Do not commit.
+- **Report.** Renames as `old → new`, inlines and moves, comments kept and why, contracts left alone, problems with `file:line` most serious first, and gate results.
