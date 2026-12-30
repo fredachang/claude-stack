@@ -57,6 +57,18 @@ git clone https://github.com/fredachang/claude-stack.git ~/claude-stack
 
 The first line is only needed on a new machine. `link.sh` symlinks everything into `~/.claude`. Edits to existing files apply straight away. Rerun it after adding a new skill or agent.
 
+## Update
+
+To pick up changes pushed from another machine:
+
+```sh
+cd ~/claude-stack
+git pull --rebase
+./link.sh
+```
+
+`~/.claude` only holds symlinks into this folder, so the pull is the update. `link.sh` is only needed when the pull added a new skill or agent. Commit or discard local edits first, or the pull will stop. Sessions already open may keep the old version until restarted.
+
 ## Change something
 
 - A preference: edit `skills/execute/SKILL.md`. The `clean` agent reads the same file.
