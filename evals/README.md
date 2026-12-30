@@ -12,8 +12,8 @@ Ask Claude Code:
 
 ## Spec
 
-`spec/scenarios/` has the inputs for `/spec`. `spec/expected/` has the pass criteria, with the same file name.
+`spec/scenarios/` has the inputs for `/spec`. Review each result yourself.
 
 Ask Claude Code:
 
-> Run the `spec` skill on each file in `evals/spec/scenarios/`, each in a fresh agent. Do not let that agent read `evals/spec/expected/`. Write `spec.html` to a temporary folder and do not publish it. Then score each result against its pass criteria in a second fresh agent.
+> Run the `spec` skill on each file in `evals/spec/scenarios/`, each in a fresh agent. Write `spec.html` to a temporary folder and do not publish it. Give me the path of each result.
