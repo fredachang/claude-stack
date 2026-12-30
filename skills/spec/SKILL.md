@@ -34,11 +34,16 @@ The plan is the deliverable. Write no production code.
      - A rename, schema change or refactor gets its own PR ahead of the behavior it enables.
      - Simple, readable code comes before making each PR deployable on its own.
      - Preferred order is lowest layer first: data and schema, then server (repositories, services, routers), then client.
-5. **Add the following to the same artifact.** One page, in this order:
+5. **Raise open questions.** Only those whose answer would materially change a key design decision, as defined in step 3.
+   - Gather them from all the earlier steps: anything left unanswered, answered vaguely or deferred, and any new decision that has come up since, including from the high-level design.
+   - Give the options and your recommendation for each, in a line or two.
+   - Add them to the artifact in their own **Open questions** section, after the high-level design. Don't pause or ask them in chat; carry on. When I answer, update the decisions and design to match.
+6. **Add the following to the same artifact.** One page, in this order:
    - **Goal.** The dot points from step 2, corrected if I corrected them.
-   - **Decisions.** What I chose in step 3, in **In scope**, **Out of scope** and **Side effects** subsections. Mark any new decision or major side effect that came up while planning as open.
-   - **High-level design.** As I confirmed it in step 4. If planning changes it, mark the change as open.
-6. **Reply and stop.** In chat, say only that the artifact is ready and give the link. Don't repeat anything that's in it. Wait for my go before building.
+   - **Decisions.** What I chose in step 3, in **In scope**, **Out of scope** and **Side effects** subsections.
+   - **High-level design.** As I confirmed it in step 4.
+   - **Open questions.** Only those still unanswered. Leave the section out when there are none.
+7. **Reply and stop.** In chat, say only that the artifact is ready and give the link. Don't repeat anything that's in it. Wait for my go before building.
 
 ## Rules
 
