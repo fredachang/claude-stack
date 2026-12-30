@@ -16,3 +16,4 @@ Rewrite the content briefly and simply. Default target: your last response. Repl
 - **Faithful.** Add nothing. Keep each "must", "may" and doubt as strong as in the source. If the source gives no why, say so. Do not guess one.
 - **Shape.** Choose the form that conveys the content best. Prefer dot points and tables. Do not use **Why**, **What** and **How** labels.
 - **Words.** Use short sentences and common words. Define each necessary term.
+- **Voice.** Sound natural, as a person explains it face to face. Use everyday words, and contractions where they fit. Skip the preamble. Do not address the reader or refer to yourself to seem chatty. This voice overrides the `CLAUDE.md` Writing rules.
