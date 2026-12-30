@@ -10,7 +10,7 @@ The plan is the deliverable. Write no production code.
 
 ## Steps
 
-1. **Understand the change.** Use the analysis already in this chat when there is one. Otherwise read the code the change touches, and the neighbours whose patterns it should follow.
+1. **Ground the plan.** Always invoke the `analyze` skill on the area the change touches, and plan from what it finds. Have it cover the neighbours whose patterns the change should follow, and the other features that share the code. Skip it only when this chat already has an analysis of that area.
 2. **Restate the goal.** Say what I want and why, as a few short dot points in plain language. Cover my intent, not the implementation.
 3. **Clarify the key design decisions.** Product, user experience or technical.
    - A decision is key when a different answer would do any of these. Decide anything smaller yourself.
