@@ -98,4 +98,4 @@ git pull --rebase
 - A preference: edit `skills/execute/SKILL.md`.
 - What a plan must say: edit `skills/spec/SKILL.md`.
 - A new skill: add `skills/<name>/SKILL.md` with `name` and `description` frontmatter, then `./link.sh`.
-- To test `/distil` or `/topline`: see `evals/README.md`.
+- To test `/distil`, `/topline` or `/spec`: see `evals/README.md`.
