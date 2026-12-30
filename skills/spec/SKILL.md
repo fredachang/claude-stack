@@ -9,7 +9,7 @@ model: fable
 
 The plan is the deliverable. Write no production code.
 
-**Doc.** Write a Claude Doc `Spec: <feature>` that I can edit and comment on (docs `guide` first). Show it in the feature hub per `hub`: goal, decisions, design, open questions (omit if none). Decisions go there, not in chat.
+**Doc.** Write the spec as a Claude Doc that I can edit and comment on (docs `guide` first), and show it in the feature hub per `hub`. Title it `Spec: <feature>`. Sections: goal, decisions, design, open questions (omit if none). Decisions go there, not in chat.
 
 - **Ground.** Run `analyze` on the area, its patterns and code that shares it, unless chat has it. Use `ground` for external rules.
 - **Goal.** What I want and why, in short bullets.
@@ -20,4 +20,4 @@ The plan is the deliverable. Write no production code.
 - **Deep plan.** Just before you build a `deep` PR, give one `pr-planner` its goal, decisions, design, limits and base. Check the result against this plan. Publish it as `pr-<n>-plan.html` in the hub, not here. If it breaks a key decision or another PR, ask me.
 - **Open questions.** Remaining key decisions, including vague or deferred answers and new ones from the design, with options and a recommendation. Do not pause.
 - **Stop.** Give the doc link and wait for my go.
-- **Comments.** After my review, read the doc and its open comments. Keep my edits. Act on each comment of mine and reply in its thread. Ask me before you act on another person's.
+- **Comments.** When I say that I reviewed, read the doc again and list its open comments. Keep my edits. For each comment of mine, make the change or answer, then reply in its thread. Do not resolve it. Ask me before you act on a comment from another person.
