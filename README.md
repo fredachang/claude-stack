@@ -7,10 +7,10 @@ My skills, agents and instructions for Claude Code, used in every repo.
 | `/ticket` | skill | Finds the Linear ticket for the work, or creates one when work starts. Names the branch after it and links it from the hub and the PR. |
 | `/analyze` | skill | How the code works today, as a whiteboard. |
 | `/ground` | skill | What a specification or government rule says, from the primary source: a plain answer first, quoted evidence underneath, gaps named. |
-| `/spec` | skill | A stack of small PRs with key decisions and a high-level design, as a page in the feature hub. |
+| `/spec` | skill | A stack of small PRs with key decisions and a high-level design, as a doc that you can edit and comment on, shown in the feature hub. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `/flow` | skill | Find the ticket, ground, analyze, plan, wait for go, then build each PR. |
-| `/hub` | skill | One artifact for each feature, with a tab for each skill and a file for each page: analyze and ground, spec, deep PR plans, and screenshots. |
+| `/hub` | skill | One artifact for each feature, with a tab for each skill: analyze and ground, the spec doc, deep PR plans, and screenshots. |
 | `/distil` | skill | Any content rephrased briefly: why, what, how, with no repeats. |
 | `/topline` | skill | Any content in up to three sentences that orient the reader. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private page, in the feature hub if there is one, linked from the PR. |

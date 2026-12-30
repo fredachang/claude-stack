@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Plan a change as a stack of small PRs, with key decisions and a high-level design, as a page in the feature hub. Use for /spec or "plan this as a stack".
+description: Plan a change as a stack of small PRs, with key decisions and a high-level design, as an editable doc in the feature hub. Use for /spec or "plan this as a stack".
 argument-hint: <what to build or change>
 model: fable
 ---
@@ -9,7 +9,7 @@ model: fable
 
 The plan is the deliverable. Write no production code.
 
-**Page.** Publish `spec.html` in the feature hub per `hub` (`guide` first): goal, decisions, design, open questions (omit if none). Decisions go there, not in chat.
+**Doc.** Write a Claude Doc `Spec: <feature>` that I can edit and comment on (docs `guide` first). Show it in the feature hub per `hub`: goal, decisions, design, open questions (omit if none). Decisions go there, not in chat.
 
 - **Ground.** Run `analyze` on the area, its patterns and code that shares it, unless chat has it. Use `ground` for external rules.
 - **Goal.** What I want and why, in short bullets.
@@ -19,4 +19,5 @@ The plan is the deliverable. Write no production code.
 - **Depth.** Mark each PR `light` (this plan is enough) or `deep` (unclear code, many callers, risky data), with a reason. I can change it.
 - **Deep plan.** Just before you build a `deep` PR, give one `pr-planner` its goal, decisions, design, limits and base. Check the result against this plan. Publish it as `pr-<n>-plan.html` in the hub, not here. If it breaks a key decision or another PR, ask me.
 - **Open questions.** Remaining key decisions, including vague or deferred answers and new ones from the design, with options and a recommendation. Do not pause.
-- **Stop.** Give the link and wait for my go.
+- **Stop.** Give the doc link and wait for my go.
+- **Comments.** After my review, read the doc and its open comments. Keep my edits. Act on each comment of mine and reply in its thread. Ask me before you act on another person's.
