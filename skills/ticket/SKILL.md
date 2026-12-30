@@ -1,7 +1,7 @@
 ---
 name: ticket
-description: Find or create the Linear ticket for a piece of work, name the branch after it and link it from the hub and the PR. Use before you analyze, plan or change code, and for /ticket.
-argument-hint: [ticket ID or scope]
+description: Find or create the Linear ticket for a piece of work, name the branch after it and link it from the hub and the PR. Use only when the `flow` or `spec` skill calls it, never on its own.
+user-invocable: false
 ---
 
 # Ticket

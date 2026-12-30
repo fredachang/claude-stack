@@ -11,6 +11,7 @@ The plan is the deliverable. Write no production code.
 
 **Doc.** Write the spec as a Claude Doc that I can edit and comment on (docs `guide` first), and show it in the feature hub per `hub`. Title it `Spec: <feature>`. Sections: goal, decisions, design, open questions (omit if none). Decisions go there, not in chat.
 
+- **Ticket.** Run the **Find** step of `ticket`, unless `flow` did.
 - **Ground.** Run `analyze` on the area, its patterns and code that shares it, unless chat has it. Use `ground` for external rules.
 - **Goal.** What I want and why, in short bullets.
 - **Decisions.** Key if it changes what users see, forces a re-plan across PRs or is hard to change later; settle others from repo patterns. New concept names are key: offer 2–3. Group as **In scope**, **Out of scope** (only if expected or costly to add) and **Side effects** (major changes to features I did not ask about: now, after, avoidable?), with options and a recommendation. If any need me, give the link and wait.
@@ -19,5 +20,5 @@ The plan is the deliverable. Write no production code.
 - **Depth.** Mark each PR `light` (this plan is enough) or `deep` (unclear code, many callers, risky data), with a reason. I can change it.
 - **Deep plan.** Just before you build a `deep` PR, give one `pr-planner` its goal, decisions, design, limits and base. Check the result against this plan. Publish it as `pr-<n>-plan.html` in the hub, not here. If it breaks a key decision or another PR, ask me.
 - **Open questions.** Remaining key decisions, including vague or deferred answers and new ones from the design, with options and a recommendation. Do not pause.
-- **Stop.** Give the doc link and wait for my go.
+- **Stop.** Give the doc link and wait for my go. After it, if there is no ticket, run the **Create** step of `ticket`.
 - **Comments.** When I say that I reviewed, read the doc again and list its open comments. Keep my edits. For each comment of mine, make the change or answer, then reply in its thread. Do not resolve it. Ask me before you act on a comment from another person.
