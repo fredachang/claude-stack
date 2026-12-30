@@ -13,7 +13,7 @@ Each piece of work has one Linear ticket. One ticket can cover a full stack. If 
 - **Branch.** Use the ticket's `gitBranchName` exactly. For a stack, add `-pr-<n>` to it for each PR. If the current branch has another name, rename it before the first push. If it is already pushed, ask me.
 - **Link.** Show `<ID>: <title>` as a link, without its status, next to the smallest item it covers:
   - The full feature or stack: one line above the tabs in the hub.
-  - One PR: its row in the PR list of `spec.html`.
+  - One PR: its row in the PR list of the spec doc.
   - A question or finding: next to it, on its page.
   - Postponed work: its item in **Out of scope**.
 - **PR body.** Write `Fixes <ID>` in the PR that completes the ticket. Write `Part of <ID>` in the others.
