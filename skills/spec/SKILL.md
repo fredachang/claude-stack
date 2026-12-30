@@ -8,6 +8,17 @@ argument-hint: <what to build or change>
 
 The plan is the deliverable. Write no production code.
 
+## The page
+
+One artifact per spec, updated at the same link. Call the artifacts `guide` first. In order:
+
+1. **Goal.** From step 2.
+2. **Decisions.** **In scope**, **Out of scope** and **Side effects**: options and your recommendation until I answer, then what I chose.
+3. **High-level design.** From step 4.
+4. **Open questions.** Unanswered ones from step 5. Omit if none.
+
+Decisions and questions go on the page, not in chat. In chat, give only the link.
+
 ## Steps
 
 1. **Ground the plan.** Always invoke the `analyze` skill on the area the change touches, and plan from what it finds. Have it cover the neighbours whose patterns the change should follow, and the other features that share the code. Skip it only when this chat already has an analysis of that area.
@@ -24,9 +35,8 @@ The plan is the deliverable. Write no production code.
      - **Out of scope.** Only the key things it won't do: ones I might expect it to, or that would be costly to add later. Don't list everything we're not doing, or restate an in-scope decision from the other side.
      - **Side effects.** Major ones only: features outside what I asked for that would behave noticeably differently. For each, say what it does now, what it would do after, and whether it can be avoided. Leave out minor ones.
    - Give the options and your recommendation for each decision.
-   - Publish an artifact with the goal dot points at the top and the decisions under them, in **In scope**, **Out of scope** and **Side effects** subsections. Call the artifacts `guide` first.
-   - In chat, give only the link and say the decisions are waiting there. Wait for my answers before planning. If there is nothing to ask and no side effect to flag, carry on.
-4. **Sketch the high-level design.** Only once the key decisions are confirmed. Cover each part the change touches:
+   - Publish the page with the goal and decisions. If there is a decision to make or a side effect to flag, wait for my answers. Otherwise carry on.
+4. **Sketch the high-level design.** Once any answers are in, add it to the page. Cover each part the change touches:
    - **Data.** For new data or schemas, the data shape and the schemas. These are usually short, so show them in full.
    - **Server.** For repos, services, workflows or routers, outline the key changes. Prefer dot points and tables.
    - **Client.** For UI, mocks that match the app's existing look. One mock for a simple change to existing UX. A few, up to three, for a new feature with several new components.
@@ -34,20 +44,14 @@ The plan is the deliverable. Write no production code.
      - A rename, schema change or refactor gets its own PR ahead of the behavior it enables.
      - Simple, readable code comes before making each PR deployable on its own.
      - Preferred order is lowest layer first: data and schema, then server (repositories, services, routers), then client.
-5. **Raise open questions.** Only those whose answer would materially change a key design decision, as defined in step 3.
+5. **Raise open questions.** Only those that are a key decision, or would change one, as defined in step 3.
    - Gather them from all the earlier steps: anything left unanswered, answered vaguely or deferred, and any new decision that has come up since, including from the high-level design.
    - Give the options and your recommendation for each, in a line or two.
-   - Add them to the artifact in their own **Open questions** section, after the high-level design. Don't pause or ask them in chat; carry on. When I answer, update the decisions and design to match.
-6. **Add the following to the same artifact.** One page, in this order:
-   - **Goal.** The dot points from step 2, corrected if I corrected them.
-   - **Decisions.** What I chose in step 3, in **In scope**, **Out of scope** and **Side effects** subsections.
-   - **High-level design.** As I confirmed it in step 4.
-   - **Open questions.** Only those still unanswered. Leave the section out when there are none.
-7. **Reply and stop.** In chat, say only that the artifact is ready and give the link. Don't repeat anything that's in it. Wait for my go before building.
+   - Add them to the page without pausing. When I answer, update the decisions and design to match.
+6. **Stop.** Give the link and wait for my go before building.
 
 ## Rules
 
-- One artifact per spec. Every later edit updates that page at the same link, never a new one. Decisions go there, not in chat.
 - Succinct beats complete. Cut anything I would not push back on.
 - Branch and PR mechanics follow the repo: use its `gh-stack` or `graphite` skill when it has one.
 - Subtract before you add. If dead code or an obsolete path is in the way, removing it is the first PR.
