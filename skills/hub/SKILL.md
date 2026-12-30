@@ -16,5 +16,5 @@ One hub page collects the artifacts of one feature. A feature can have many bran
   - `PR plans`: the `pr-planner` plans, in PR order.
   - `Screenshots`: the `pr-screenshots` pages, in PR order.
 - **Embed.** Embed each artifact live under its own heading (artifacts `guide` embedding topic first). Never copy its content. If the artifact is there already, replace its embed. The child artifact keeps its own versions.
-- **Done.** After you build a PR from a plan, compare the diff with its plan. In `Overview`, set the PR status to `done`. Under the PR, list each deviation: what the plan said, what you did, and why. If there is none, write `No deviations`. If a deviation changes a later PR, name that PR.
+- **Done.** After you build a PR from a plan, set its status to `done` in `Overview`. Compare the diff with the plan you built from: the deep plan if there is one, otherwise the spec. Link that plan under the PR. Highlight each key deviation: what the plan said, what you did, and why. A deviation is key if it changes behavior, design, scope or a later PR. If it changes a later PR, name that PR. If there is none, write `No key deviations`.
 - **Report.** Give me the hub link. Tell me to share each child artifact with each person who gets the hub.
