@@ -4,7 +4,7 @@ My skills, agents and instructions for Claude Code, used in every repo.
 
 | Name | Kind | Use |
 | --- | --- | --- |
-| `/ticket` | skill | Finds the Linear ticket for the work, or creates one when work starts. Names the branch after it and links it from the hub and the PR. |
+| `ticket` | skill | Used only by `/flow` and `/spec`. Finds the Linear ticket for the work, or creates one when work starts. Names the branch after it and links it from the hub and the PR. |
 | `/analyze` | skill | How the code works today, as a whiteboard. |
 | `/ground` | skill | What a specification or government rule says, from the primary source: a plain answer first, quoted evidence underneath, gaps named. |
 | `/spec` | skill | A stack of small PRs with key decisions and a high-level design, as a doc that you can edit and comment on, shown in the feature hub. |
@@ -31,7 +31,7 @@ flowchart TD
   tune["/tune"]
 
   subgraph pipeline["/flow runs these in order"]
-    ticket["/ticket<br/>session model"]
+    ticket["ticket<br/>session model"]
     ground["/ground<br/>session model"]
     analyze["/analyze<br/>Fable"]
     spec["/spec<br/>Fable"]
@@ -55,7 +55,7 @@ flowchart TD
     review -->|one per important finding| verifier
   end
 
-  instructions -.->|before analysis, a plan or code| ticket
+  spec -.->|if used without /flow| ticket
   instructions -.->|before any code| execute
   instructions -.->|PR changes UI| screenshots
 ```
@@ -67,7 +67,7 @@ The `model` line in the frontmatter of a skill or an agent sets its model. A ste
 | Step | Model | Why |
 | --- | --- | --- |
 | `/analyze`, `/spec`, `pr-planner` | Fable | These steps set the direction of the change, so an error here costs the most. |
-| `/ticket`, `/ground`, `/execute`, `/pr-screenshots`, `/hub`, `/flow`, `/audit`, `/distil`, `/topline`, `/tune` | Session model | No `model` line. |
+| `ticket`, `/ground`, `/execute`, `/pr-screenshots`, `/hub`, `/flow`, `/audit`, `/distil`, `/topline`, `/tune` | Session model | No `model` line. |
 | `audit-verifier` | Session model | No `model` line. An agent uses the model of the chat that spawns it. |
 
 To change a model, edit the `model` line in `skills/<name>/SKILL.md` or `agents/<name>.md`.

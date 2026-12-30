@@ -1,6 +1,5 @@
 # Global instructions
 
-- Before you analyze, plan or change code, follow the `ticket` skill. It finds the Linear ticket, and creates one only when work starts.
 - Before writing, changing or reviewing code, load the `execute` skill and follow it. The repo's own rules win where they differ.
 - If a decision or a fact changes for a feature that has a hub, follow the `hub` skill.
 - Stick to the request. Raise anything else you spot separately.
