@@ -4,11 +4,12 @@ My skills, agents and instructions for Claude Code, used in every repo.
 
 | Name | Kind | Use |
 | --- | --- | --- |
+| `/ticket` | skill | Finds the Linear ticket for the work, or creates one when work starts. Names the branch after it and links it from the hub and the PR. |
 | `/analyze` | skill | How the code works today, as a whiteboard. |
 | `/ground` | skill | What a specification or government rule says, from the primary source: a plain answer first, quoted evidence underneath, gaps named. |
 | `/spec` | skill | A stack of small PRs with key decisions and a high-level design, as a page in the feature hub. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
-| `/flow` | skill | Ground, analyze, plan, wait for go, then build each PR. |
+| `/flow` | skill | Find the ticket, ground, analyze, plan, wait for go, then build each PR. |
 | `/hub` | skill | One artifact for each feature, with a tab for each skill and a file for each page: analyze and ground, spec, deep PR plans, and screenshots. |
 | `/distil` | skill | Any content rephrased briefly: why, what, how, with no repeats. |
 | `/topline` | skill | Any content in up to three sentences that orient the reader. |
@@ -28,6 +29,7 @@ flowchart TD
   topline["/topline"]
 
   subgraph pipeline["/flow runs these in order"]
+    ticket["/ticket<br/>session model"]
     ground["/ground<br/>session model"]
     analyze["/analyze<br/>Fable"]
     spec["/spec<br/>Fable"]
@@ -35,6 +37,7 @@ flowchart TD
     execute["/execute<br/>session model"]
     screenshots["/pr-screenshots<br/>session model"]
 
+    ticket -->|the ticket, if one exists| ground
     ground -->|what the rules say, when a rule drives the change| analyze
     analyze -->|the rules and how the code works today| spec
     spec -->|light PR, after my go| execute
@@ -50,6 +53,7 @@ flowchart TD
     review -->|one per important finding| verifier
   end
 
+  instructions -.->|before analysis, a plan or code| ticket
   instructions -.->|before any code| execute
   instructions -.->|PR changes UI| screenshots
 ```
@@ -61,7 +65,7 @@ The `model` line in the frontmatter of a skill or an agent sets its model. A ste
 | Step | Model | Why |
 | --- | --- | --- |
 | `/analyze`, `/spec`, `pr-planner` | Fable | These steps set the direction of the change, so an error here costs the most. |
-| `/ground`, `/execute`, `/pr-screenshots`, `/hub`, `/flow`, `/audit`, `/distil`, `/topline` | Session model | No `model` line. |
+| `/ticket`, `/ground`, `/execute`, `/pr-screenshots`, `/hub`, `/flow`, `/audit`, `/distil`, `/topline` | Session model | No `model` line. |
 | `audit-verifier` | Session model | No `model` line. An agent uses the model of the chat that spawns it. |
 
 To change a model, edit the `model` line in `skills/<name>/SKILL.md` or `agents/<name>.md`.
