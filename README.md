@@ -5,7 +5,7 @@ My skills, agent and instructions for Claude Code, used in every repo.
 | Name | Kind | Use |
 | --- | --- | --- |
 | `/analyze` | skill | How the code works today, as a whiteboard. |
-| `/spec` | skill | A stack of independently deployable PRs, as an artifact. |
+| `/spec` | skill | A stack of small PRs, as an artifact. |
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `clean` | agent | Independent review and cleanup of the current branch. |
 | `/flow` | skill | Analyze, plan, wait for go, then build and clean each PR. |
