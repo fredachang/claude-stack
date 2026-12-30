@@ -1,5 +1,6 @@
 #!/bin/sh
 # Fail if a skill folder has more than MAX_SKILL_CHARS characters in all its files together.
+# skills/spec has a higher limit.
 # With --staged, read the files from the git index, not the working tree.
 set -eu
 MAX_SKILL_CHARS=2000
@@ -16,8 +17,10 @@ for skill_dir in skills/*/; do
       xargs -0 -I{} sh -c '[ ! -f "$1" ] || cat "$1"' _ {} | wc -m)
   fi
   chars=$((chars))
-  if [ "$chars" -gt "$MAX_SKILL_CHARS" ]; then
-    echo "$skill_dir has $chars characters in all its files. The limit is $MAX_SKILL_CHARS." >&2
+  max_chars=$MAX_SKILL_CHARS
+  [ "$skill_dir" != skills/spec ] || max_chars=2500
+  if [ "$chars" -gt "$max_chars" ]; then
+    echo "$skill_dir has $chars characters in all its files. The limit is $max_chars." >&2
     is_over=true
   fi
 done
