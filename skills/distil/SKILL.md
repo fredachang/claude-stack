@@ -14,5 +14,5 @@ Rewrite the content briefly and simply. Default target: your last response. Repl
 - **Keep.** Keep each substantive point. Keep numbers, dates, conditions, exceptions, risks and open questions that can change a decision.
 - **Once.** Say each thing one time. Do not add a summary of the summary.
 - **Faithful.** Add nothing. Keep each "must", "may" and doubt as strong as in the source. If the source gives no why, say so. Do not guess one.
-- **Shape.** Use **Why**, **What** and **How** labels. Omit an empty one. For short or simple content, write one paragraph with no labels.
+- **Shape.** Choose the form that conveys the content best. Prefer dot points and tables. Do not use **Why**, **What** and **How** labels.
 - **Words.** Use short sentences and common words. Define each necessary term.
