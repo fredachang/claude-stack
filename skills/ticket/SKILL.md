@@ -9,7 +9,7 @@ argument-hint: [ticket ID or scope]
 Each piece of work has one Linear ticket. One ticket can cover a full stack. If no Linear team covers the repo, skip this skill and tell me.
 
 - **Find.** Always look first. Use the ID that I give or the ID in the branch name. Otherwise, search Linear issues with two or three short queries from the scope. Read the likely matches. Use an open ticket with the same scope and tell me which. If more than one fits, or the only match is closed, ask me.
-- **Create.** If none matches, say so and continue to analyze and plan. Create the ticket only when work is about to start: after my go on a plan, before the first branch or code change. Create one for the stack, not one for each PR. Give it a short title, the goal and the hub link if there is one. Never create one for a question, analysis, plan or review.
+- **Create.** If no ticket matches, say so and continue to analyze and plan. Create a new ticket only when I approve the work, before the first branch or code change. Create one ticket for the full stack. In the new ticket, write a short title that names the work. In its description, write the goal and the hub link, if there is a hub.
 - **Branch.** Use the ticket's `gitBranchName` exactly. For a stack, add `-pr-<n>` to it for each PR. If the current branch has another name, rename it before the first push. If it is already pushed, ask me.
 - **Link.** Show `<ID>: <title>` as a link, without its status, next to the smallest item it covers:
   - The full feature or stack: one line above the tabs in the hub.
