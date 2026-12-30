@@ -9,9 +9,9 @@ argument-hint: <what to build or change>
 
 Chain the steps. Each one is also usable on its own.
 
-1. **Analyze.** Follow the `analyze` skill on the area the request touches. Skip it when the change is one or two files with an obvious approach, and say so.
+1. **Analyze.** Follow the `analyze` skill on the area the request touches. Always, even for a small change.
 2. **Plan.** Follow the `spec` skill.
-3. **Stop for my go.** Show the whiteboard link, the plan link and the decisions that are mine. My go covers building, pushing the branches and opening the PRs. Until then, write no code.
+3. **Stop for my go.** Show the whiteboard link and the plan link, and say whether any decisions are still open in the plan. Don't list them in chat. My go covers building, pushing the branches and opening the PRs. Until then, write no code.
 4. **Build each PR, bottom first.** For each PR in the plan:
    1. Create its branch from its base. Use the repo's `gh-stack` or `graphite` skill when it has one.
    2. Build it following the `execute` skill. Only that PR's section of the plan.
