@@ -28,6 +28,6 @@ You get one PR from a larger spec: its goal, decisions, design, limits and base 
 - **Verdict.** `fits the spec` or `conflicts with the spec`, with evidence.
 - **Steps.** In build order: file, change, pattern to follow.
 - **Edge cases.** Each case and how the plan handles it.
-- **Tests.** What to add or change, and the command to run.
+- **Tests.** What to add or change, and the command to run. Add only happy path e2e tests, and unit tests for critical parent functions, not for each function.
 - **Effect on other PRs.** What changes for them, or `none`.
 - **Questions.** Only those the code cannot answer.
