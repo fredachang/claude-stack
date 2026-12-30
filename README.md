@@ -11,6 +11,7 @@ My skills, agents and instructions for Claude Code, used in every repo.
 | `/flow` | skill | Ground, analyze, plan, wait for go, then build each PR. |
 | `/hub` | skill | One artifact for each feature, with a tab for each skill: analyze and ground, spec, PR plans, and screenshots. |
 | `/distil` | skill | Any content rephrased briefly: why, what, how, with no repeats. |
+| `/topline` | skill | Any content in up to three sentences that orient the reader. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private artifact page, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
 | `audit-verifier` | agent | Checks one review finding and proposes a fix. Used by `/audit`. |
@@ -18,12 +19,13 @@ My skills, agents and instructions for Claude Code, used in every repo.
 
 ## How they fit together
 
-Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/distil` stands alone. The second line of a box is the model of that step.
+Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/distil` and `/topline` stand alone. The second line of a box is the model of that step.
 
 ```mermaid
 flowchart TD
   instructions["CLAUDE.md"]
   distil["/distil"]
+  topline["/topline"]
 
   subgraph pipeline["/flow runs these in order"]
     ground["/ground<br/>session model"]
@@ -59,7 +61,7 @@ The `model` line in the frontmatter of a skill or an agent sets its model. A ste
 | Step | Model | Why |
 | --- | --- | --- |
 | `/analyze`, `/spec`, `pr-planner` | Fable | These steps set the direction of the change, so an error here costs the most. |
-| `/ground`, `/execute`, `/pr-screenshots`, `/hub`, `/flow`, `/audit`, `/distil` | Session model | No `model` line. |
+| `/ground`, `/execute`, `/pr-screenshots`, `/hub`, `/flow`, `/audit`, `/distil`, `/topline` | Session model | No `model` line. |
 | `audit-verifier` | Session model | No `model` line. An agent uses the model of the chat that spawns it. |
 
 To change a model, edit the `model` line in `skills/<name>/SKILL.md` or `agents/<name>.md`.
@@ -90,3 +92,4 @@ git pull --rebase
 - A preference: edit `skills/execute/SKILL.md`.
 - What a plan must say: edit `skills/spec/SKILL.md`.
 - A new skill: add `skills/<name>/SKILL.md` with `name` and `description` frontmatter, then `./link.sh`.
+- To test `/distil` or `/topline`: see `evals/README.md`.
