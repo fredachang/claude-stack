@@ -18,9 +18,13 @@ The plan is the deliverable. Write no production code.
      - Force a re-plan: changes across several PRs, not one surgical change in a single PR.
      - Be hard to change once built. The hallmark is having to rebase or restack through several PRs to make the change.
    - Ask only about decisions this change raises. Where best practice or an existing pattern in the repo settles it, follow that and don't ask.
-   - Give the options and your recommendation for each.
-   - Flag major side effects: features outside what I asked for that would behave noticeably differently. For each, say what it does now, what it would do after, and whether it can be avoided. Leave out minor ones.
-   - Publish an artifact with the goal dot points at the top and the decisions under them. Call the artifacts `guide` first.
+   - **Naming.** When the change introduces a new concept, entity or feature, treat its name as a key decision. Offer two or three names with your recommendation, and say what each would suggest to a user or developer. Follow the words the product and code already use, and flag any clash with an existing name. Don't ask about helpers, files or variables.
+   - Group what you raise under three headings:
+     - **In scope.** What this change will do, and how.
+     - **Out of scope.** Only the key things it won't do: ones I might expect it to, or that would be costly to add later. Don't list everything we're not doing, or restate an in-scope decision from the other side.
+     - **Side effects.** Major ones only: features outside what I asked for that would behave noticeably differently. For each, say what it does now, what it would do after, and whether it can be avoided. Leave out minor ones.
+   - Give the options and your recommendation for each decision.
+   - Publish an artifact with the goal dot points at the top and the decisions under them, in **In scope**, **Out of scope** and **Side effects** subsections. Call the artifacts `guide` first.
    - In chat, give only the link and say the decisions are waiting there. Wait for my answers before planning. If there is nothing to ask and no side effect to flag, carry on.
 4. **Sketch the high-level design.** Only once the key decisions are confirmed. Cover each part the change touches:
    - **Data.** For new data or schemas, the data shape and the schemas. These are usually short, so show them in full.
@@ -32,11 +36,9 @@ The plan is the deliverable. Write no production code.
      - Preferred order is lowest layer first: data and schema, then server (repositories, services, routers), then client.
 5. **Add the following to the same artifact.** One page, in this order:
    - **Goal.** The dot points from step 2, corrected if I corrected them.
-   - **Decisions.** What I chose in step 3, and any new decisions or major side effects that came up while planning, marked as open.
+   - **Decisions.** What I chose in step 3, in **In scope**, **Out of scope** and **Side effects** subsections. Mark any new decision or major side effect that came up while planning as open.
    - **High-level design.** As I confirmed it in step 4. If planning changes it, mark the change as open.
-   - **Stack.** Replaces the PR split list. A diagram, one block per PR, bottom first, arrows for dependencies.
-   - **Left out**, when there is any.
-6. **Reply and stop.** In chat: the PRs and their goals in order, the artifact link, and whether any decisions are still open there. Wait for my go before building.
+6. **Reply and stop.** In chat, say only that the artifact is ready and give the link. Don't repeat anything that's in it. Wait for my go before building.
 
 ## Rules
 
