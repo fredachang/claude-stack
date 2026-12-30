@@ -11,27 +11,41 @@ The plan is the deliverable. Write no production code.
 ## Steps
 
 1. **Understand the change.** Use the analysis already in this chat when there is one. Otherwise read the code the change touches, and the neighbours whose patterns it should follow.
-2. **Name the data shape first.** Decide the types, tables, events or state the change introduces before splitting PRs.
-3. **Split into a stack.** Order bottom first.
+2. **Restate the goal.** Say what I want and why, as a few short dot points in plain language. Cover my intent, not the implementation.
+3. **Clarify the key design decisions.** Product, user experience or technical.
+   - A decision is key when a different answer would do any of these. Decide anything smaller yourself.
+     - Meaningfully change what users see or do.
+     - Force a re-plan: changes across several PRs, not one surgical change in a single PR.
+     - Be hard to change once built. The hallmark is having to rebase or restack through several PRs to make the change.
+   - Ask only about decisions this change raises. Where best practice or an existing pattern in the repo settles it, follow that and don't ask.
+   - Give the options and your recommendation for each.
+   - Flag major side effects: features outside what I asked for that would behave noticeably differently. For each, say what it does now, what it would do after, and whether it can be avoided. Leave out minor ones.
+   - Publish an artifact with the goal dot points at the top and the decisions under them. Call the artifacts `guide` first.
+   - In chat, give only the link and say the decisions are waiting there. Wait for my answers before planning. If there is nothing to ask and no side effect to flag, carry on.
+4. **Name the data shape.** Decide the types, tables, events or state the change introduces before splitting PRs.
+5. **Split into a stack.** Order bottom first.
    - Each PR is deployable alone. With only it and the PRs below it merged, production still works and nothing is half-wired for users.
    - A rename, schema change or refactor gets its own PR ahead of the behavior it enables.
    - Additive before destructive: add the new path, switch callers, then remove the old one.
    - Prefer several narrow PRs to one wide one. One or two files with an obvious approach is a one-PR plan. Say so.
-4. **Write each PR.** Keep it short enough to read in a minute.
+6. **Write each PR.** Keep it short enough to read in a minute.
    - **Title.** A verb phrase.
    - **Core changes.** Two to five bullets. Files or areas, not every line.
    - **Why.** The rationale, and why it sits at this point in the stack.
    - **Sketch.** Signatures, types and pseudocode for the load-bearing part only. Follow the repo's conventions.
    - **Safe to deploy alone because.** One line.
    - **Done when.** The observable result, and the check that proves it.
-5. **Publish it as an artifact.** Call the artifacts `guide` first. One page:
-   - the stack as a diagram at the top, one block per PR, bottom first, arrows for dependencies,
-   - then one section per PR with the fields above,
-   - then **Left out** and **Calls for me**, when there are any.
-6. **Reply and stop.** In chat: the PR titles in order, the artifact link, and only the decisions I have to make. Wait for my go before building.
+7. **Add the plan to the same artifact.** Create it now if step 3 didn't. One page, in this order:
+   - **Goal.** The dot points from step 2, corrected if I corrected them.
+   - **Decisions.** What I chose in step 3, and any new decisions or major side effects that came up while planning, marked as open.
+   - **Stack.** A diagram, one block per PR, bottom first, arrows for dependencies.
+   - One section per PR with the fields above.
+   - **Left out**, when there is any.
+8. **Reply and stop.** In chat: the PR titles in order, the artifact link, and whether any decisions are still open there. Wait for my go before building.
 
 ## Rules
 
+- One artifact per spec. Every later edit updates that page at the same link, never a new one. Decisions go there, not in chat.
 - Succinct beats complete. Cut anything I would not push back on.
 - Branch and PR mechanics follow the repo: use its `gh-stack` or `graphite` skill when it has one.
 - Subtract before you add. If dead code or an obsolete path is in the way, removing it is the first PR.
