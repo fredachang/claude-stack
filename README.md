@@ -21,7 +21,7 @@ My skills, agents and instructions for Claude Code, used in every repo.
 
 ## How they fit together
 
-Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/distil`, `/topline` and `/tune` stand alone. The second line of a box is the model of that step.
+Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/distil`, `/topline` and `/tune` stand alone.
 
 ```mermaid
 flowchart TD
@@ -31,13 +31,13 @@ flowchart TD
   tune["/tune"]
 
   subgraph pipeline["/flow runs these in order"]
-    ticket["ticket<br/>session model"]
-    ground["/ground<br/>session model"]
-    analyze["/analyze<br/>Fable"]
-    spec["/spec<br/>Fable"]
-    planner(["pr-planner<br/>Fable"])
-    execute["/execute<br/>session model"]
-    screenshots["/pr-screenshots<br/>session model"]
+    ticket["ticket"]
+    ground["/ground"]
+    analyze["/analyze"]
+    spec["/spec"]
+    planner(["pr-planner"])
+    execute["/execute"]
+    screenshots["/pr-screenshots"]
 
     ticket -->|the ticket, if one exists| ground
     ground -->|what the rules say, when a rule drives the change| analyze
@@ -49,8 +49,8 @@ flowchart TD
   end
 
   subgraph checking["/audit runs these in order"]
-    review["code-review, built into Claude Code<br/>session model"]
-    verifier(["audit-verifier<br/>session model"])
+    review["code-review, built into Claude Code"]
+    verifier(["audit-verifier"])
 
     review -->|one per important finding| verifier
   end
@@ -62,15 +62,7 @@ flowchart TD
 
 ## Model selection
 
-The `model` line in the frontmatter of a skill or an agent sets its model. A step without that line runs on the session model, which is the model of the chat.
-
-| Step | Model | Why |
-| --- | --- | --- |
-| `/analyze`, `/spec`, `pr-planner` | Fable | These steps set the direction of the change, so an error here costs the most. |
-| `ticket`, `/ground`, `/execute`, `/pr-screenshots`, `/hub`, `/flow`, `/audit`, `/distil`, `/topline`, `/tune` | Session model | No `model` line. |
-| `audit-verifier` | Session model | No `model` line. An agent uses the model of the chat that spawns it. |
-
-To change a model, edit the `model` line in `skills/<name>/SKILL.md` or `agents/<name>.md`.
+No skill or agent sets a model. Each step runs on the session model, which is the model of the chat.
 
 ## Install
 

@@ -2,7 +2,6 @@
 name: pr-planner
 description: Investigates one PR from a spec and returns a detailed build plan. Read-only. Spawn one fresh agent for each PR marked deep.
 tools: Read, Grep, Glob, Bash
-model: fable
 ---
 
 # PR planner

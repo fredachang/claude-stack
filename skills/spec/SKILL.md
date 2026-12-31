@@ -2,7 +2,6 @@
 name: spec
 description: Plan a change as a stack of small PRs, with key decisions and a high-level design, as an editable doc in the feature hub. Use for /spec or "plan this as a stack".
 argument-hint: <what to build or change>
-model: fable
 ---
 
 # Spec
