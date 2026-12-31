@@ -13,6 +13,7 @@ My skills, agents and instructions for Claude Code, used in every repo.
 | `/hub` | skill | One artifact for each feature, with a tab for each skill: analyze and ground, the spec doc, deep PR plans, and screenshots. |
 | `/distil` | skill | Any content rephrased briefly: why, what, how, with no repeats. |
 | `/topline` | skill | Any content in up to three sentences that orient the reader. |
+| `/explain` | skill | How a technical concept works, in simple words, with an analogy when the hard part is hidden. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private page, in the feature hub if there is one, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
 | `/tune` | skill | Turns your corrections in a session into proposed skill changes, then opens a PR. |
@@ -21,13 +22,14 @@ My skills, agents and instructions for Claude Code, used in every repo.
 
 ## How they fit together
 
-Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/distil`, `/topline` and `/tune` stand alone.
+Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/distil`, `/topline`, `/explain` and `/tune` stand alone.
 
 ```mermaid
 flowchart TD
   instructions["CLAUDE.md"]
   distil["/distil"]
   topline["/topline"]
+  explain["/explain"]
   tune["/tune"]
 
   subgraph pipeline["/flow runs these in order"]
