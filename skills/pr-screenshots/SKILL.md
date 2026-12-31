@@ -1,12 +1,12 @@
 ---
 name: pr-screenshots
-description: Publish mobile and desktop screenshots of a UI change to a private artifact and link it from the PR description. Use when a PR opens with UI changes or gets new ones, and for /pr-screenshots. Not for a behaviour change that looks the same.
+description: Publish mobile and desktop screenshots of a UI change to a private artifact and link it from the PR description. Use when a PR opens with UI changes or gets new ones, and for /pr-screenshots. Not for behaviour alone.
 argument-hint: [pr-number]
 ---
 
 # PR screenshots
 
-A UI change makes a screen look different. If only behaviour changes, stop and add no `## Screenshots` section. Never commit images.
+A UI change alters what a screen shows in the same state: content, order or style. If none, stop and add no `## Screenshots` section. Never commit images.
 
 - **PR first.** Start only when the code is committed and the PR is open. If there is no PR, commit, push and open it first, with `Screenshots to follow` in the `## Screenshots` section.
 - **Later pushes.** Capture without a question only the first time. After a later UI change, name the changed screens and ask me to refresh. Until I say yes, add `Screenshots show <sha>. The UI changed later.` to `## Screenshots`. On yes, take only those screens and remove the line.
