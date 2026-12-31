@@ -11,9 +11,8 @@ My skills, agents and instructions for Claude Code, used in every repo.
 | `/execute` | skill | Engineering principles and code preferences. Loads itself when coding. |
 | `/flow` | skill | Find the ticket, ground, analyze, plan, wait for go, then build each PR. |
 | `/hub` | skill | One artifact for each feature, with a tab for each skill: analyze and ground, the spec doc, deep PR plans, and screenshots. |
-| `/distil` | skill | Any content rephrased briefly: why, what, how, with no repeats. |
-| `/topline` | skill | Any content in up to three sentences that orient the reader. |
-| `/summarise` | skill | Any content at a set length, with each entity a reader needs to avoid a wrong conclusion, in simple sentences. |
+| `/distil` | skill | Any content in about a third of its length: why, what, how, with each fact whose absence would mislead. |
+| `/topline` | skill | Any content in up to three sentences and 50 words that orient the reader. |
 | `/explain` | skill | How a technical concept works, in simple words, with an analogy when the hard part is hidden. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private page, in the feature hub if there is one, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
@@ -23,14 +22,13 @@ My skills, agents and instructions for Claude Code, used in every repo.
 
 ## How they fit together
 
-Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/distil`, `/topline`, `/summarise`, `/explain` and `/tune` stand alone.
+Square boxes are skills, rounded boxes are agents. A solid arrow hands work to the next step. A dotted arrow means "loads". `/distil`, `/topline`, `/explain` and `/tune` stand alone.
 
 ```mermaid
 flowchart TD
   instructions["CLAUDE.md"]
   distil["/distil"]
   topline["/topline"]
-  summarise["/summarise"]
   explain["/explain"]
   tune["/tune"]
 
@@ -94,4 +92,4 @@ git pull --rebase
 - A preference: edit `skills/execute/SKILL.md`.
 - What a plan must say: edit `skills/spec/SKILL.md`.
 - A new skill: add `skills/<name>/SKILL.md` with `name` and `description` frontmatter, then `./link.sh`.
-- To test `/distil`, `/topline`, `/summarise` or `/spec`: see `evals/README.md`.
+- To test `/distil`, `/topline` or `/spec`: see `evals/README.md`.

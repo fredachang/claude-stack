@@ -1,14 +1,14 @@
 # Evals
 
-Fixed inputs to test the `/distil`, `/topline`, `/summarise` and `/spec` skills after a change.
+Fixed inputs to test the `/distil`, `/topline` and `/spec` skills after a change.
 
-## Distil, topline and summarise
+## Distil and topline
 
 The files in `scenarios/` are made-up explainers for engineers on AI attacks. Their research claims are not checked. Do not edit them, so that runs stay comparable.
 
 Ask Claude Code:
 
-> Run `/distil`, `/topline` and `/summarise` over each file in `evals/scenarios/`, each skill in a fresh agent. Show each original beside its results.
+> Run `/distil` and `/topline` over each file in `evals/scenarios/`, each skill in a fresh agent. Show each original beside its results.
 
 ## Spec
 
