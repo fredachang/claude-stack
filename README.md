@@ -12,7 +12,7 @@ My skills, agents and instructions for Claude Code, used in every repo.
 | `/flow` | skill | Find the ticket, ground, analyze, plan, wait for go, then build each PR. |
 | `/hub` | skill | One artifact for each feature, with a tab for each skill: analyze and ground, the spec doc, deep PR plans, and screenshots. |
 | `/distil` | skill | Any content in about a third of its length: why, what, how, with each fact whose absence would mislead. |
-| `/topline` | skill | Any content in up to three sentences and 50 words that orient the reader. |
+| `/topline` | skill | Any content in up to three sentences that orient the reader. |
 | `/explain` | skill | How a technical concept works, in simple words, with an analogy when the hard part is hidden. |
 | `/pr-screenshots` | skill | Mobile and desktop screenshots on a private page, in the feature hub if there is one, linked from the PR. |
 | `/audit` | skill | Code review, then independent verification and a fix for each important finding. |
