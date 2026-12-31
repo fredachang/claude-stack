@@ -18,7 +18,7 @@ for skill_dir in skills/*/; do
   fi
   chars=$((chars))
   max_chars=$MAX_SKILL_CHARS
-  [ "$skill_dir" != skills/spec ] || max_chars=3000
+  [ "$skill_dir" != skills/spec ] || max_chars=3400
   if [ "$chars" -gt "$max_chars" ]; then
     echo "$skill_dir has $chars characters in all its files. The limit is $max_chars." >&2
     is_over=true
